@@ -1,33 +1,32 @@
-# UI Kit — SyndicPro
+# UI Kit — Syndic
 
-Ce guide définit les choix visuels de la maquette dans [maquettes/index.html](./maquettes/index.html) avec Tailwind CSS.
+Ce guide définit le système visuel de la maquette dans [maquettes/index.html](./maquettes/index.html).
 
-## 1. Palette de couleurs
+## 1. Palette de couleurs (Warm Neutral + Accent)
 
-| Usage | Couleur | Classes Tailwind |
+| Rôle | Valeur | Usage |
 |---|---|---|
-| Action principale, focus, lien actif | Indigo / Bleu syndic | `bg-indigo-600`, `text-indigo-700`, `ring-indigo-500` |
-| Survol action principale | Indigo foncé | `hover:bg-indigo-700` |
-| Fond doux badges / accents | Indigo pâle | `bg-indigo-50`, `border-indigo-200` |
-| Texte principal | Slate foncé | `text-slate-900` |
-| Texte secondaire | Slate moyen | `text-slate-600`, `text-slate-500` |
-| Fond général | Slate très clair | `bg-slate-50` |
-| Cartes et panneaux | Blanc | `bg-white`, `border-slate-200` |
-| Statut Payé / Résolue | Emerald | `bg-emerald-50 text-emerald-800 border-emerald-200` |
-| Statut En cours / En attente | Amber | `bg-amber-50 text-amber-800 border-amber-200` |
-| Statut Ouverte / Impayée | Rose | `bg-rose-50 text-rose-800 border-rose-200` |
+| Fond de page | `#f7f4ee` | Surface principale chaude (papier/pierre) |
+| Carte / Panneau | `#fdfbf7` | Cartes dépenses, modale, barre de métriques |
+| Surface relevée | `#efe9df` | Survol secondaire, barre de progression inactive |
+| Texte principal | `#1f1b16` | Titres et montants |
+| Texte secondaire | `#5e554a` | Descriptions et navigation |
+| Texte atténué | `#7b7266` | Dates, références factures, libellés méta |
+| Accent unique | `#9a3412` | Action principale, filtre actif, barre de progression |
+| Bordures (Hairline) | `rgba(31, 27, 22, 0.09)` | Séparateurs fins et bordures de cartes |
+| Sémantique | `#166534` / `#b45309` / `#dc2626` | Statuts Résolue / En cours / Ouverte |
 
-## 2. Typographie & Mise en page
-- Police sans empattement lisible (`font-sans`), titres nets (`font-semibold tracking-tight`).
-- Conteneur centré : `mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8`.
-- Grille dépenses & réclamations : `grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3`.
+## 2. Typographie & Grille
+- **Interface :** `Instrument Sans` (poids `400`, `500`, `600` max).
+- **Chiffres & références :** `IBM Plex Mono` avec `font-variant-numeric: tabular-nums`.
+- **Grille d'espacement :** multiples de `4px` (`px-6 lg:px-8`, `gap-5`, `p-6`).
 
-## 3. Composants clés
-- **Bouton principal :** `inline-flex min-h-11 items-center justify-center rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700`.
-- **Bouton filtre actif :** `rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white`.
-- **Carte dépense :** `rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg`.
-- **Modale accessible :** `role="dialog"`, `aria-modal="true"`, fermeture par Échap et bouton explicite.
+## 3. Composants & Rayons
+- **Contrôles & boutons :** `rounded-lg` (`8px`), hauteur `h-10` à `h-11`, transition `150ms` (`cubic-bezier(0.22, 1, 0.36, 1)`).
+- **Cartes & panneaux :** `rounded-2xl` (`16px`) avec bordure hairline et sans ombre colorée.
+- **Signature visuelle :** ligne pointillée (`border-dashed`) avec référence facture monospace (`FAC-2026-041`).
+- **Icônes :** icônes linéaires `16px`–`20px` (`stroke-width="1.5"`), aucun emoji.
 
 ## 4. Accessibilité & Responsive
-- Approche Mobile-First (1 colonne à 375 px, 2 sur tablette, 3 sur desktop).
-- Focus visible sur tous les éléments interactifs et contrastes conformes WCAG 2.2.
+- Approche Mobile-First (Hero asymétrique empilé sur mobile, 2 colonnes pour les dépenses sur desktop).
+- Contraste supérieur à 4.5:1 et fermeture de modale via `Escape`.

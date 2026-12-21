@@ -1,4 +1,4 @@
-# Personas — SyndicPro
+# Personas — Syndic
 
 ## 1. Persona Primaire 1 — Karim (Syndic de l'immeuble)
 - **Âge :** 42 ans · **Profil :** Syndic bénévole ou gestionnaire d'un immeuble de 24 appartements à Tanger.
@@ -23,4 +23,4 @@
 - **Frustrations :**
   - Absence de visibilité sur l'utilisation du budget de la copropriété.
   - Aucune trace écrite lorsqu'un problème est signalé par téléphone.
-- **Scénario d'usage :** Salma ouvre SyndicPro sur mobile, consulte la dernière facture d'électricité dans les dépenses, puis soumet une réclamation avec photo pour une ampoule grillée au 3e étage.
+- **Scénario d'usage :** Salma ouvre Syndic sur mobile, consulte la dernière facture d'électricité dans les dépenses, puis soumet une réclamation avec photo pour une ampoule grillée au 3e étage.

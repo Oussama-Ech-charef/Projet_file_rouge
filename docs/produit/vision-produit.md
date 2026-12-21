@@ -1,6 +1,6 @@
-# Vision Produit — SyndicPro
+# Vision Produit — Syndic
 
-**Projet :** SyndicPro — Gestion de Syndic & Copropriété  
+**Projet :** Syndic — Gestion de Syndic & Copropriété  
 **Établissement :** Solicode Tanger  
 **Référent pédagogique :** ESSARRAJ Fouad  
 **Product Owner :** Groupe 1
@@ -13,7 +13,7 @@
 | **Résidents** | Voir où va l'argent de la copropriété et signaler rapidement un problème. | Le manque de transparence sur les factures crée de la méfiance et des réclamations répétitives. |
 
 ## 2. Vision Produit (Product Goal)
-Pour les syndics qui souhaitent professionnaliser la gestion de leur immeuble et les résidents qui exigent de la transparence sur les charges communes, **SyndicPro** est une plateforme web responsive permettant de suivre les cotisations, publier les dépenses avec photos de factures et gérer les réclamations en toute simplicité.
+Pour les syndics qui souhaitent professionnaliser la gestion de leur immeuble et les résidents qui exigent de la transparence sur les charges communes, **Syndic** est une plateforme web responsive permettant de suivre les cotisations, publier les dépenses avec photos de factures et gérer les réclamations en toute simplicité.
 
 ## 3. Piliers du projet
 - **Transparence financière :** chaque dépense publiée est accompagnée de sa catégorie, son montant, sa date et la photo du reçu (`receipt_image`).

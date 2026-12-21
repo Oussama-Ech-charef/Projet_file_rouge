@@ -1,4 +1,4 @@
-# Stack Technique — SyndicPro
+# Stack Technique — Syndic
 
 Le projet repose sur une stack web moderne et éprouvée pour garantir sécurité, transparence et maintenabilité :
 

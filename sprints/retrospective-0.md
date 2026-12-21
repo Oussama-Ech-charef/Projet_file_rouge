@@ -1,4 +1,4 @@
-# Rétrospective du Sprint 0 — SyndicPro
+# Rétrospective du Sprint 0 — Syndic
 
 ## 1. Informations
 - **Sprint :** Sprint 0 — Préparation du projet et socle technique.

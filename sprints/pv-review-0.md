@@ -1,4 +1,4 @@
-# Revue du Sprint 0 — SyndicPro
+# Revue du Sprint 0 — Syndic
 
 ## 1. Informations
 - **Sprint :** Sprint 0 — Préparation, cadrage et socle Laravel.

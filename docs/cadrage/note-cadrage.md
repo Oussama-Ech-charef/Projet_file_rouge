@@ -1,6 +1,6 @@
-# Note de Cadrage — SyndicPro
+# Note de Cadrage — Syndic
 
-**Projet :** SyndicPro — Gestion de Syndic & Copropriété  
+**Projet :** Syndic — Gestion de Syndic & Copropriété  
 **Établissement :** Solicode Tanger  
 **Référent pédagogique :** ESSARRAJ Fouad  
 **Product Owner :** Groupe 1
@@ -8,7 +8,7 @@
 ## 1. Contexte et Enjeux
 La gestion d'un immeuble sur papier, par cahier ou via des groupes de messagerie entraîne des oublis de cotisations, un manque de visibilité sur les dépenses communes et une lenteur dans le traitement des réclamations.
 
-La plateforme **SyndicPro** centralise la gestion des appartements, le suivi des cotisations mensuelles, la publication des dépenses avec photos de factures et le traitement des réclamations des résidents dans un espace unique.
+La plateforme **Syndic** centralise la gestion des appartements, le suivi des cotisations mensuelles, la publication des dépenses avec photos de factures et le traitement des réclamations des résidents dans un espace unique.
 
 ## 2. Objectif Stratégique SMART
 Concevoir et livrer une application web responsive permettant au syndic de piloter la copropriété et aux résidents de suivre leurs cotisations, consulter les dépenses avec justificatifs et déclarer des incidents.

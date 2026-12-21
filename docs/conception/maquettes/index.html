@@ -3,128 +3,213 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SyndicPro Tanger — Gestion de Syndic & Copropriété</title>
+  <title>Syndic — Gestion de Syndic &amp; Copropriété</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f7f4ee;
+      --bg-card: #fdfbf7;
+      --bg-raised: #efe9df;
+      --text-primary: #1f1b16;
+      --text-secondary: #5e554a;
+      --text-muted: #7b7266;
+      --accent: #9a3412;
+      --accent-hover: #7c2d12;
+      --hairline: rgba(31, 27, 22, 0.09);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body {
+      font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+    .font-mono-num {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+    .ease-ui {
+      transition-timing-function: var(--ease-out);
+      transition-duration: 150ms;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased" x-data="syndicApp()">
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-      <a href="#" class="flex items-center gap-2.5 font-semibold text-slate-900">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white font-bold">S</span>
-        <span>Syndic<span class="text-indigo-700">Pro</span></span>
+<body class="antialiased" x-data="syndicApp()">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-[#1f1b16]/10 bg-[#f7f4ee]/95 backdrop-blur-sm">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
+      <a href="#" class="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight text-[#1f1b16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a3412]">
+        <svg class="h-5 w-5 text-[#9a3412]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/>
+        </svg>
+        <span>Syndic</span>
       </a>
-      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-        <a href="#depenses" class="hover:text-indigo-700">Dépenses & Factures</a>
-        <a href="#reclamations" class="hover:text-indigo-700">Réclamations</a>
-        <a href="#infos" class="hover:text-indigo-700">L'Immeuble</a>
-        <a href="#login" class="rounded-xl bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">Espace Syndic / Résident</a>
+
+      <nav class="hidden items-center gap-8 text-sm font-medium text-[#5e554a] md:flex">
+        <a href="#depenses" class="ease-ui transition-colors hover:text-[#1f1b16]">Dépenses</a>
+        <a href="#reclamations" class="ease-ui transition-colors hover:text-[#1f1b16]">Réclamations</a>
+        <a href="#infos" class="ease-ui transition-colors hover:text-[#1f1b16]">Immeuble</a>
+        <a href="#login" class="ease-ui rounded-lg border border-[#1f1b16]/15 bg-[#fdfbf7] px-4 py-2 text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
+          Connexion
+        </a>
       </nav>
-      <button type="button" @click="mobileMenu = !mobileMenu" :aria-expanded="mobileMenu" aria-label="Menu"
-        class="inline-flex items-center rounded-xl border border-slate-200 p-2 text-slate-700 md:hidden">
-        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+
+      <button type="button" @click="mobileMenu = !mobileMenu" :aria-expanded="mobileMenu" aria-label="Ouvrir le menu"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#1f1b16]/15 text-[#1f1b16] md:hidden">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
         </svg>
       </button>
     </div>
-    <!-- Mobile menu -->
-    <div x-show="mobileMenu" x-transition class="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
-      <div class="flex flex-col gap-2 text-sm font-medium text-slate-700">
-        <a href="#depenses" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-slate-50">Dépenses & Factures</a>
-        <a href="#reclamations" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-slate-50">Réclamations</a>
-        <a href="#infos" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-slate-50">L'Immeuble</a>
-        <a href="#login" @click="mobileMenu=false" class="rounded-xl bg-indigo-600 px-3 py-2 text-center text-white">Espace Syndic / Résident</a>
+
+    <div x-show="mobileMenu" x-transition.opacity class="border-t border-[#1f1b16]/10 bg-[#fdfbf7] px-6 py-4 md:hidden" style="display: none;">
+      <div class="flex flex-col gap-2 text-sm font-medium text-[#5e554a]">
+        <a href="#depenses" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Dépenses</a>
+        <a href="#reclamations" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Réclamations</a>
+        <a href="#infos" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Immeuble</a>
+        <a href="#login" @click="mobileMenu=false" class="mt-1 rounded-lg bg-[#9a3412] px-3 py-2.5 text-center text-white">Connexion</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="border-b border-slate-200 bg-white py-12 sm:py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <span class="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800">
-          Résidence Al-Manar · Gestion de Copropriété
-        </span>
-        <h1 class="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-          Gérez votre immeuble en toute transparence.
+  <!-- Hero: Asymmetric Split -->
+  <section class="border-b border-[#1f1b16]/10 py-12 lg:py-20">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-7">
+        <p class="font-mono-num text-xs text-[#7b7266]">Résidence Al-Manar · Tanger · 24 appartements</p>
+        <h1 class="mt-4 text-4xl font-medium tracking-[-0.02em] text-[#1f1b16] sm:text-5xl sm:leading-[1.06]">
+          Les comptes de votre immeuble, factures à l'appui
         </h1>
-        <p class="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
-          Suivez les cotisations des appartements, consultez les dépenses avec les photos des factures et déclarez vos réclamations en quelques clics.
+        <p class="mt-5 max-w-xl text-base leading-7 text-[#5e554a] sm:text-lg">
+          Syndic réunit les cotisations mensuelles, les dépenses justifiées par photo et le suivi des réclamations entre syndic et résidents.
         </p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a href="#depenses" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">
-            Voir les dépenses
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#depenses" class="ease-ui inline-flex h-11 items-center justify-center rounded-lg bg-[#9a3412] px-5 text-sm font-medium text-white transition-colors hover:bg-[#7c2d12] active:scale-[0.98]">
+            Consulter les dépenses
           </a>
-          <a href="#reclamations" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <a href="#reclamations" class="ease-ui inline-flex h-11 items-center justify-center rounded-lg border border-[#1f1b16]/15 bg-[#fdfbf7] px-5 text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df] active:scale-[0.98]">
             Suivre les réclamations
           </a>
         </div>
       </div>
 
-      <!-- KPI Summary -->
-      <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Cotisations encaissées (Mois)</p>
-          <p class="mt-2 text-2xl font-semibold text-emerald-700">11 400 MAD</p>
-          <p class="mt-1 text-xs text-slate-600">19 / 24 appartements à jour</p>
-        </div>
-        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Dépenses justifiées</p>
-          <p class="mt-2 text-2xl font-semibold text-slate-900">6 850 MAD</p>
-          <p class="mt-1 text-xs text-slate-600">4 factures publiées avec photo</p>
-        </div>
-        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Réclamations actives</p>
-          <p class="mt-2 text-2xl font-semibold text-indigo-700">3 en suivi</p>
-          <p class="mt-1 text-xs text-slate-600">1 ouverte · 1 en cours · 1 résolue</p>
+      <!-- Hero Moment: Live Ledger & Receipt Preview -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6 shadow-[0_8px_24px_rgba(31,27,22,0.05)]">
+          <div class="flex items-center justify-between border-b border-[#1f1b16]/10 pb-4">
+            <div>
+              <p class="text-xs text-[#7b7266]">État mensuel</p>
+              <p class="mt-0.5 text-sm font-medium text-[#1f1b16]">Décembre 2026</p>
+            </div>
+            <span class="font-mono-num rounded-md bg-[#efe9df] px-2.5 py-1 text-xs font-medium text-[#1f1b16]">19 / 24 appts</span>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex items-baseline justify-between">
+              <span class="text-sm text-[#5e554a]">Cotisations encaissées</span>
+              <span class="font-mono-num text-xl font-medium text-[#1f1b16]">11 400 MAD</span>
+            </div>
+            <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#efe9df]">
+              <div class="h-full w-[79%] rounded-full bg-[#9a3412]"></div>
+            </div>
+            <p class="mt-2 text-xs text-[#7b7266]">79% de l'objectif mensuel (14 400 MAD)</p>
+          </div>
+
+          <div class="mt-6 rounded-xl border border-dashed border-[#1f1b16]/20 bg-[#f7f4ee] p-4">
+            <div class="flex items-center justify-between text-xs text-[#7b7266]">
+              <span>Dernière facture publiée</span>
+              <span class="font-mono-num">FAC-2026-041</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between gap-4">
+              <p class="text-sm font-medium text-[#1f1b16]">Maintenance mensuelle ascenseur</p>
+              <span class="font-mono-num shrink-0 text-sm font-medium text-[#1f1b16]">2 400 MAD</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Expenses & Receipts -->
-  <main id="depenses" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-      <div>
-        <h2 class="text-2xl font-semibold tracking-tight text-slate-900">Dépenses & Factures</h2>
-        <p class="mt-1 text-sm text-slate-600">Consultez chaque dépense de l'immeuble et son justificatif photo.</p>
+  <!-- Compact Metrics Strip -->
+  <section class="border-b border-[#1f1b16]/10 bg-[#fdfbf7]">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[#1f1b16]/10 px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8">
+      <div class="py-6 sm:pe-6">
+        <p class="text-xs text-[#7b7266]">Cotisations encaissées</p>
+        <p class="tabular mt-2 text-3xl font-medium text-[#1f1b16]">11 400 MAD</p>
+        <p class="mt-1 text-xs text-[#166534]">+2 appartements vs novembre</p>
       </div>
-      <div class="w-full md:w-80">
-        <label for="search-expense" class="sr-only">Rechercher une dépense</label>
-        <input id="search-expense" type="search" x-model="search" placeholder="Rechercher une facture ou catégorie..."
-          class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+      <div class="py-6 sm:px-6">
+        <p class="text-xs text-[#7b7266]">Dépenses justifiées</p>
+        <p class="tabular mt-2 text-3xl font-medium text-[#1f1b16]">6 850 MAD</p>
+        <p class="mt-1 text-xs text-[#5e554a]">4 factures avec reçu photo</p>
+      </div>
+      <div class="py-6 sm:ps-6">
+        <p class="text-xs text-[#7b7266]">Solde disponible</p>
+        <p class="tabular mt-2 text-3xl font-medium text-[#9a3412]">4 550 MAD</p>
+        <p class="mt-1 text-xs text-[#5e554a]">Mise à jour en temps réel</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expenses & Receipts -->
+  <main id="depenses" class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="text-2xl font-medium tracking-tight text-[#1f1b16]">Dépenses et factures</h2>
+        <p class="mt-1 text-sm text-[#5e554a]">Chaque sortie d'argent est accompagnée de sa date, sa catégorie et son justificatif</p>
+      </div>
+      <div class="relative w-full md:w-72">
+        <label for="search-expense" class="sr-only">Rechercher</label>
+        <svg class="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b7266]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="search-expense" type="search" x-model="search" placeholder="Rechercher"
+          class="h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-[#fdfbf7] pe-3 ps-9 text-sm text-[#1f1b16] placeholder:text-[#7b7266] focus:border-[#9a3412] focus:outline-none">
       </div>
     </div>
 
-    <!-- Category filter pills -->
+    <!-- Category filters -->
     <div class="mt-6 flex flex-wrap items-center gap-2">
       <template x-for="cat in categories" :key="cat">
         <button type="button" @click="selectedCategory = cat"
-          :class="selectedCategory === cat ? 'bg-indigo-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:text-indigo-700'"
-          class="rounded-full px-4 py-1.5 text-sm font-medium transition" x-text="cat">
+          :class="selectedCategory === cat ? 'bg-[#9a3412] text-white border-[#9a3412]' : 'border-[#1f1b16]/15 bg-[#fdfbf7] text-[#5e554a] hover:bg-[#efe9df] hover:text-[#1f1b16]'"
+          class="ease-ui rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors" x-text="cat">
         </button>
       </template>
     </div>
 
     <!-- Expenses Grid -->
-    <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3" x-show="filteredExpenses.length > 0">
+    <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2" x-show="filteredExpenses.length > 0">
       <template x-for="exp in filteredExpenses" :key="exp.id">
-        <article class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span class="inline-flex rounded-full border border-indigo-200 bg-indigo-50 px-3 py-0.5 text-xs font-semibold text-indigo-800" x-text="exp.category"></span>
-              <h3 class="mt-3 text-lg font-semibold text-slate-900" x-text="exp.title"></h3>
-              <p class="text-xs text-slate-500" x-text="exp.date"></p>
+        <article class="flex flex-col justify-between rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
+          <div>
+            <div class="flex items-center justify-between gap-4 text-xs text-[#7b7266]">
+              <span x-text="exp.category"></span>
+              <span class="font-mono-num" x-text="exp.date"></span>
             </div>
-            <span class="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800" x-text="exp.amount"></span>
+            <div class="mt-3 flex items-baseline justify-between gap-4">
+              <h3 class="text-lg font-medium text-[#1f1b16]" x-text="exp.title"></h3>
+              <span class="font-mono-num shrink-0 text-base font-medium text-[#1f1b16]" x-text="exp.amount"></span>
+            </div>
+            <p class="mt-2 text-sm leading-6 text-[#5e554a]" x-text="exp.notes"></p>
           </div>
-          <p class="mt-3 text-sm leading-6 text-slate-600" x-text="exp.notes"></p>
-          <div class="mt-5 border-t border-dashed border-slate-200 pt-4">
-            <p class="text-xs font-medium text-slate-500">Justificatif : <span class="font-semibold text-slate-800" x-text="exp.receiptRef"></span></p>
+
+          <div class="mt-5 flex items-center justify-between border-t border-dashed border-[#1f1b16]/15 pt-4">
+            <span class="font-mono-num text-xs text-[#7b7266]" x-text="exp.receiptRef"></span>
             <button type="button" @click="activeExpense = exp"
-              class="mt-3 w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">
-              Voir la photo de la facture
+              class="ease-ui inline-flex items-center gap-1.5 rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] px-3 py-1.5 text-xs font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
+              <svg class="h-4 w-4 text-[#5e554a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h10l2 2v16l-3-2-2 2-2-2-2 2-3-2V5l2-2zM9 9h6M9 13h4"/>
+              </svg>
+              <span>Voir la facture</span>
             </button>
           </div>
         </article>
@@ -132,72 +217,130 @@
     </div>
 
     <!-- Empty state -->
-    <div x-show="filteredExpenses.length === 0" class="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-      <p class="text-sm font-medium text-slate-700">Aucune dépense ne correspond à vos critères.</p>
-      <button type="button" @click="resetFilters()" class="mt-3 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-slate-50">
+    <div x-show="filteredExpenses.length === 0" class="mt-8 rounded-2xl border border-dashed border-[#1f1b16]/20 bg-[#fdfbf7] p-8 text-center" style="display: none;">
+      <p class="text-sm font-medium text-[#1f1b16]">Aucune dépense ne correspond à cette recherche</p>
+      <button type="button" @click="resetFilters()" class="ease-ui mt-3 rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] px-4 py-2 text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
         Réinitialiser les filtres
       </button>
     </div>
   </main>
 
-  <!-- Reclamations -->
-  <section id="reclamations" class="border-t border-slate-200 bg-white py-12">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl font-semibold text-slate-900">Réclamations récentes des résidents</h2>
-      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-        <div class="rounded-2xl border border-slate-200 p-5">
-          <span class="inline-flex rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-800">Ouverte</span>
-          <h3 class="mt-3 font-semibold text-slate-900">Éclairage palier 3e étage</h3>
-          <p class="mt-1 text-sm text-slate-600">Appt 12 · Ampoule grillée dans le couloir principal.</p>
+  <!-- Reclamations Ledger -->
+  <section id="reclamations" class="border-t border-[#1f1b16]/10 bg-[#fdfbf7] py-12 lg:py-16">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-medium tracking-tight text-[#1f1b16]">Réclamations des résidents</h2>
+          <p class="mt-1 text-sm text-[#5e554a]">Suivi des incidents signalés dans les parties communes</p>
         </div>
-        <div class="rounded-2xl border border-slate-200 p-5">
-          <span class="inline-flex rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">En cours</span>
-          <h3 class="mt-3 font-semibold text-slate-900">Portail garage automatique</h3>
-          <p class="mt-1 text-sm text-slate-600">Appt 04 · Technicien contacté pour réglage du capteur.</p>
+        <span class="font-mono-num text-xs text-[#7b7266]">3 réclamations récentes</span>
+      </div>
+
+      <div class="mt-6 divide-y divide-[#1f1b16]/10 rounded-2xl border border-[#1f1b16]/10 bg-[#f7f4ee]">
+        <div class="flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="h-2 w-2 rounded-full bg-[#dc2626]" aria-hidden="true"></span>
+              <h3 class="text-sm font-medium text-[#1f1b16]">Éclairage palier 3e étage</h3>
+            </div>
+            <p class="mt-1 ps-4 text-sm text-[#5e554a]">Ampoule grillée dans le couloir principal</p>
+          </div>
+          <div class="flex items-center gap-4 ps-4 sm:ps-0">
+            <span class="font-mono-num text-xs text-[#7b7266]">Appt 12</span>
+            <span class="text-xs font-medium text-[#dc2626]">Ouverte</span>
+          </div>
         </div>
-        <div class="rounded-2xl border border-slate-200 p-5">
-          <span class="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">Résolue</span>
-          <h3 class="mt-3 font-semibold text-slate-900">Fuite colonne d'eau sous-sol</h3>
-          <p class="mt-1 text-sm text-slate-600">Appt 07 · Réparation effectuée et facture publiée.</p>
+
+        <div class="flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="h-2 w-2 rounded-full bg-[#b45309]" aria-hidden="true"></span>
+              <h3 class="text-sm font-medium text-[#1f1b16]">Portail garage automatique</h3>
+            </div>
+            <p class="mt-1 ps-4 text-sm text-[#5e554a]">Technicien contacté pour réglage du capteur</p>
+          </div>
+          <div class="flex items-center gap-4 ps-4 sm:ps-0">
+            <span class="font-mono-num text-xs text-[#7b7266]">Appt 04</span>
+            <span class="text-xs font-medium text-[#b45309]">En cours</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="h-2 w-2 rounded-full bg-[#166534]" aria-hidden="true"></span>
+              <h3 class="text-sm font-medium text-[#1f1b16]">Fuite colonne d'eau sous-sol</h3>
+            </div>
+            <p class="mt-1 ps-4 text-sm text-[#5e554a]">Réparation effectuée et facture publiée</p>
+          </div>
+          <div class="flex items-center gap-4 ps-4 sm:ps-0">
+            <span class="font-mono-num text-xs text-[#7b7266]">Appt 07</span>
+            <span class="text-xs font-medium text-[#166534]">Résolue</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer id="infos" class="bg-slate-950 py-8 text-sm text-slate-400">
-    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
-      <p class="font-medium text-white">SyndicPro Tanger — Gestion de Syndic & Copropriété</p>
-      <p>Maquette Sprint 0 · Données fictives de démonstration</p>
+  <footer id="infos" class="border-t border-[#1f1b16]/10 bg-[#f7f4ee] py-8 text-sm text-[#7b7266]">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-6 sm:flex-row lg:px-8">
+      <p class="font-medium text-[#1f1b16]">Syndic · Résidence Al-Manar, Tanger</p>
+      <p>Maquette Sprint 0</p>
     </div>
   </footer>
 
-  <!-- Receipt Modal -->
-  <div x-show="activeExpense" x-transition @keydown.escape.window="activeExpense = null"
+  <!-- Receipt Inspection Modal -->
+  <div x-show="activeExpense" x-transition.opacity @keydown.escape.window="activeExpense = null"
     role="dialog" aria-modal="true" aria-labelledby="modal-title"
-    class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" style="display: none;">
-    <div @click.outside="activeExpense = null" class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
-      <div class="flex items-start justify-between">
+    class="fixed inset-0 z-50 flex items-center justify-center bg-[#1f1b16]/50 p-4" style="display: none;">
+    <div @click.outside="activeExpense = null" class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#1f1b16]/15 bg-[#fdfbf7] p-6 shadow-[0_8px_24px_rgba(31,27,22,0.12)]">
+      <div class="flex items-start justify-between gap-4">
         <div>
-          <span class="text-xs font-semibold text-indigo-700" x-text="activeExpense?.category"></span>
-          <h3 id="modal-title" class="mt-1 text-xl font-semibold text-slate-900" x-text="activeExpense?.title"></h3>
+          <p class="font-mono-num text-xs text-[#7b7266]" x-text="activeExpense?.receiptRef"></p>
+          <h3 id="modal-title" class="mt-1 text-lg font-medium text-[#1f1b16]" x-text="activeExpense?.title"></h3>
         </div>
-        <button type="button" @click="activeExpense = null" aria-label="Fermer" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100">✕</button>
-      </div>
-      <div class="mt-4 space-y-4">
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
-          <p><span class="font-semibold">Montant :</span> <span x-text="activeExpense?.amount"></span></p>
-          <p class="mt-1"><span class="font-semibold">Date :</span> <span x-text="activeExpense?.date"></span></p>
-          <p class="mt-1"><span class="font-semibold">Référence reçu :</span> <span x-text="activeExpense?.receiptRef"></span></p>
-        </div>
-        <div class="flex h-48 items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-100 text-sm text-slate-500">
-          Aperçu photo facture (<span class="ml-1 font-medium text-slate-700" x-text="activeExpense?.receiptRef"></span>)
-        </div>
-        <button type="button" @click="activeExpense = null"
-          class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">
-          Fermer l'aperçu
+        <button type="button" @click="activeExpense = null" aria-label="Fermer"
+          class="ease-ui inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#5e554a] transition-colors hover:bg-[#efe9df] hover:text-[#1f1b16]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>
+          </svg>
         </button>
       </div>
+
+      <!-- Rendered Paper Receipt -->
+      <div class="mt-5 rounded-xl border border-[#1f1b16]/15 bg-white p-5">
+        <div class="flex items-center justify-between border-b border-dashed border-[#1f1b16]/20 pb-3">
+          <div>
+            <p class="text-xs font-medium text-[#1f1b16]" x-text="activeExpense?.supplier"></p>
+            <p class="font-mono-num text-xs text-[#7b7266]" x-text="activeExpense?.date"></p>
+          </div>
+          <span class="rounded border border-[#166534]/30 bg-[#166534]/10 px-2 py-0.5 font-mono-num text-[11px] font-medium text-[#166534]">
+            PAYÉ
+          </span>
+        </div>
+
+        <div class="mt-4 space-y-2 text-sm">
+          <div class="flex justify-between text-[#5e554a]">
+            <span>Catégorie</span>
+            <span class="text-[#1f1b16]" x-text="activeExpense?.category"></span>
+          </div>
+          <div class="flex justify-between text-[#5e554a]">
+            <span>Prestation</span>
+            <span class="text-end text-[#1f1b16]" x-text="activeExpense?.lineItem"></span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-baseline justify-between border-t border-dashed border-[#1f1b16]/20 pt-3">
+          <span class="text-sm font-medium text-[#1f1b16]">Total TTC</span>
+          <span class="font-mono-num text-lg font-medium text-[#1f1b16]" x-text="activeExpense?.amount"></span>
+        </div>
+      </div>
+
+      <button type="button" @click="activeExpense = null"
+        class="ease-ui mt-5 h-10 w-full rounded-lg bg-[#9a3412] text-sm font-medium text-white transition-colors hover:bg-[#7c2d12]">
+        Fermer
+      </button>
     </div>
   </div>
 
@@ -210,10 +353,50 @@
         activeExpense: null,
         categories: ['Toutes', 'Ascenseur', 'Électricité', 'Nettoyage', 'Plomberie'],
         expenses: [
-          { id: 1, title: 'Maintenance mensuelle ascenseur', category: 'Ascenseur', amount: '2 400 MAD', date: '12 déc. 2026', receiptRef: 'FAC-2026-041.jpg', notes: 'Contrôle technique et graissage des câbles par prestataire agréé.' },
-          { id: 2, title: 'Facture électricité parties communes', category: 'Électricité', amount: '1 350 MAD', date: '08 déc. 2026', receiptRef: 'AMENDIS-1226.jpg', notes: 'Consommation éclairage escaliers, garage et minuterie.' },
-          { id: 3, title: 'Produits & prestation nettoyage', category: 'Nettoyage', amount: '1 900 MAD', date: '05 déc. 2026', receiptRef: 'NET-2026-12.jpg', notes: 'Nettoyage hebdomadaire du hall, escaliers et terrasse.' },
-          { id: 4, title: 'Réparation fuite colonne sous-sol', category: 'Plomberie', amount: '1 200 MAD', date: '02 déc. 2026', receiptRef: 'PLOMB-089.jpg', notes: 'Remplacement du joint principal suite à la réclamation Appt 07.' }
+          {
+            id: 1,
+            title: 'Maintenance mensuelle ascenseur',
+            category: 'Ascenseur',
+            amount: '2 400 MAD',
+            date: '12 déc. 2026',
+            receiptRef: 'FAC-2026-041',
+            supplier: 'Atlas Ascenseurs SARL',
+            lineItem: 'Visite préventive + graissage câbles',
+            notes: 'Contrôle technique mensuel et vérification des capteurs de porte.'
+          },
+          {
+            id: 2,
+            title: 'Électricité parties communes',
+            category: 'Électricité',
+            amount: '1 350 MAD',
+            date: '08 déc. 2026',
+            receiptRef: 'AMENDIS-1226',
+            supplier: 'Amendis Tanger',
+            lineItem: 'Compteur hall, escaliers et garage',
+            notes: 'Consommation mensuelle de l’éclairage et de la minuterie.'
+          },
+          {
+            id: 3,
+            title: 'Nettoyage et produits d’entretien',
+            category: 'Nettoyage',
+            amount: '1 900 MAD',
+            date: '05 déc. 2026',
+            receiptRef: 'NET-2026-12',
+            supplier: 'Nord Propreté Services',
+            lineItem: '4 passages + consommables',
+            notes: 'Entretien hebdomadaire du hall, des escaliers et de la terrasse.'
+          },
+          {
+            id: 4,
+            title: 'Réparation fuite colonne sous-sol',
+            category: 'Plomberie',
+            amount: '1 200 MAD',
+            date: '02 déc. 2026',
+            receiptRef: 'PLOMB-089',
+            supplier: 'Artisan Plomberie Détroit',
+            lineItem: 'Remplacement joint principal DN50',
+            notes: 'Intervention suite à la réclamation de l’appartement 07.'
+          }
         ],
         get filteredExpenses() {
           return this.expenses.filter(e => {

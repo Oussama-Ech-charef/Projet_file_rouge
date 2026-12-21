@@ -1,6 +1,6 @@
 # Sprint 0 — Cadrage et Maquette d'Accueil
 
-**Projet :** SyndicPro — Gestion de Syndic & Copropriété  
+**Projet :** Syndic — Gestion de Syndic & Copropriété  
 **Sprint :** Sprint 0 — Préparation et conception  
 **Product Owner :** Groupe 1  
 **Durée prévue :** 10 jours ouvrés

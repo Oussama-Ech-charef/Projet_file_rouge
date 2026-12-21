@@ -1,7 +1,7 @@
-# SyndicPro — Gestion de Syndic & Copropriété (Projet Fil Rouge)
+# Syndic — Gestion de Syndic & Copropriété (Projet Fil Rouge)
 
 ## 1. Description du projet
-Application web responsive pour la **gestion d'un immeuble (SyndicPro)**. Elle permet au syndic de gérer les appartements, les paiements (cotisations), les factures (dépenses) avec justificatifs photo et le suivi des réclamations, tout en offrant aux résidents une transparence totale sur les dépenses et un espace dédié pour envoyer leurs réclamations.
+Application web responsive pour la **gestion d'un immeuble (Syndic)**. Elle permet au syndic de gérer les appartements, les paiements (cotisations), les factures (dépenses) avec justificatifs photo et le suivi des réclamations, tout en offrant aux résidents une transparence totale sur les dépenses et un espace dédié pour envoyer leurs réclamations.
 
 ---
 

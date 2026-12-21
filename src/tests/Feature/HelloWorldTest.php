@@ -11,7 +11,7 @@ class HelloWorldTest extends TestCase
         $response = $this->get('/hello');
 
         $response->assertStatus(200);
-        $response->assertSee('SyndicPro — Gestion de Syndic & Copropriété');
+        $response->assertSee('Syndic — Gestion de Syndic & Copropriété');
         $response->assertSee('Sprint 0 opérationnel');
     }
 }

@@ -1,4 +1,4 @@
-# Carte d'Empathie — SyndicPro
+# Carte d'Empathie — Syndic
 
 Cette carte synthétise les besoins des profils principaux du projet avant la rédaction des [Personas](./personas.md).
 

@@ -1,6 +1,6 @@
-# Product Backlog initial — SyndicPro
+# Product Backlog initial — Syndic
 
-**Projet :** SyndicPro — Gestion de Syndic & Copropriété · Solicode Tanger  
+**Projet :** Syndic — Gestion de Syndic & Copropriété · Solicode Tanger  
 **Product Owner :** Groupe 1  
 **Statut :** Proposition initiale pour le MVP
 
