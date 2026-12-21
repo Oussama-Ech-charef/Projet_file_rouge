@@ -1,7 +1,7 @@
-# Cabinet Médical & Téléconsultation — Projet Fil Rouge
+# SyndicPro — Gestion de Syndic & Copropriété (Projet Fil Rouge)
 
 ## 1. Description du projet
-Application web responsive pour un **Cabinet Médical avec Téléconsultation**. Elle permet aux patients de prendre rendez-vous en cabinet ou en vidéo, aux médecins de gérer leur agenda et leurs téléconsultations, et à l'équipe d'administrer le cabinet.
+Application web responsive pour la **gestion d'un immeuble (SyndicPro)**. Elle permet au syndic de gérer les appartements, les paiements (cotisations), les factures (dépenses) avec justificatifs photo et le suivi des réclamations, tout en offrant aux résidents une transparence totale sur les dépenses et un espace dédié pour envoyer leurs réclamations.
 
 ---
 
@@ -14,7 +14,7 @@ Application web responsive pour un **Cabinet Médical avec Téléconsultation**.
 
 ## 3. Outils et architecture
 - **Backend** : PHP 8.5, Laravel 13 (architecture MVC + Contrôleurs & Services).
-- **Base de données** : MySQL 8.0.
+- **Base de données** : MySQL 8.0 (`syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`).
 - **Frontend** : Blade, Tailwind CSS v4, Preline UI, Alpine.js.
 - **Sécurité & API** : Laravel Auth, Sanctum.
 - **Tests** : PHPUnit (`php artisan test`).

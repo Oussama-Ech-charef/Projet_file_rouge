@@ -1,28 +1,28 @@
-# Carte d'Empathie — Cabinet Médical & Téléconsultation
+# Carte d'Empathie — SyndicPro
 
-Cette carte synthétise les besoins des trois profils principaux du projet avant la rédaction des [Personas](./personas.md).
+Cette carte synthétise les besoins des profils principaux du projet avant la rédaction des [Personas](./personas.md).
 
-> **Note :** Ces éléments sont des hypothèses issues du cadrage initial ; ils seront validés par des échanges avec de vrais utilisateurs.
+> **Note :** Ces éléments sont des hypothèses issues du cadrage initial ; ils seront validés par des échanges avec de vrais utilisateurs (syndics et résidents).
 
-## 1. Yassine (Patient)
-- **Ce qu'il Dit :** « Je veux trouver un médecin disponible rapidement sans passer des heures au téléphone. »
-- **Ce qu'il Fait :** Cherche un médecin sur son téléphone, compare les horaires et hésite entre déplacement et vidéo.
-- **Ce qu'il Pense :** Craint les files d'attente au cabinet et souhaite savoir à l'avance si la téléconsultation est possible.
-- **Ce qu'il Ressent :** Stressé lorsqu'il est malade, soulagé quand la prise de rendez-vous est claire et immédiate.
+## 1. Karim (Syndic de l'immeuble)
+- **Ce qu'il Dit :** « Je veux suivre facilement qui a payé ses cotisations et justifier chaque dépense sans perdre de temps. »
+- **Ce qu'il Fait :** Relance les résidents, note les paiements dans un cahier, photographie les factures et reçoit des appels pour les pannes.
+- **Ce qu'il Pense :** Un outil centralisé éviterait les contestations lors des réunions et simplifierait la gestion mensuelle.
+- **Ce qu'il Ressent :** Surchargé par les relances et frustré quand les habitants doutent de la transparence des comptes.
 
-## 2. Dr. Salma (Médecin)
-- **Ce qu'elle Dit :** « Je veux maîtriser mon agenda et éviter les créneaux perdus. »
-- **Ce qu'elle Fait :** Alterne consultations au cabinet et téléconsultations, met à jour ses disponibilités.
-- **Ce qu'elle Pense :** Un outil simple évite les doubles réservations et facilite le suivi des patients à distance.
-- **Ce qu'elle Ressent :** Fatiguée par la gestion manuelle, rassurée par un planning structuré.
+## 2. Salma (Résidente / Copropriétaire)
+- **Ce qu'elle Dit :** « Je veux voir les factures de l'immeuble et signaler un problème d'ascenseur ou de fuite avec une photo. »
+- **Ce qu'elle Fait :** Paie sa cotisation mensuelle, demande le solde sur WhatsApp et essaie de joindre le syndic en cas d'incident.
+- **Ce qu'elle Pense :** Si les dépenses et les reçus étaient visibles en ligne, il y aurait beaucoup plus de confiance dans l'immeuble.
+- **Ce qu'elle Ressent :** Méfiante face au manque de visibilité et agacée quand une réclamation reste sans réponse.
 
-## 3. Nadia (Secrétaire / Administratrice)
-- **Ce qu'elle Dit :** « Je veux centraliser les demandes et éviter les erreurs de planning. »
-- **Ce qu'elle Fait :** Répond aux patients, confirme ou reprogramme les rendez-vous, gère les profils médecins.
-- **Ce qu'elle Pense :** Les appels répétitifs prennent du temps sur l'accueil physique au cabinet.
-- **Ce qu'elle Ressent :** Surchargée aux heures de pointe, motivée par une interface claire et fiable.
+## 3. Youssef (Résident / Locataire)
+- **Ce qu'il Dit :** « Je veux savoir si ma réclamation est en cours de traitement sans devoir appeler trois fois. »
+- **Ce qu'il Fait :** Consulte l'état de l'immeuble depuis son téléphone et signale les problèmes des parties communes.
+- **Ce qu'il Pense :** Un suivi clair par statut rassure tous les habitants.
+- **Ce qu'il Ressent :** Soulagé lorsqu'il reçoit un retour rapide et structuré.
 
 ## 4. Synthèse : Pains, Gains et Opportunités
-- **Pains :** attente téléphonique, manque de visibilité sur les créneaux, risques de chevauchement, absence d'espace dédié à la téléconsultation.
-- **Gains :** réservation 24h/24, choix clair entre cabinet et vidéo, gestion centralisée des plannings.
-- **Opportunités :** filtrage par spécialité et mode de consultation, fiche praticien détaillée, suivi des statuts (`En attente`, `Confirmé`, `Terminé`, `Annulé`).
+- **Pains :** suivi manuel des cotisations, perte des reçus papier, manque de transparence sur les dépenses, réclamations non tracées.
+- **Gains :** visibilité 24h/24 sur les dépenses avec photos des factures, historique clair des paiements, suivi structuré des incidents.
+- **Opportunités :** filtrage des dépenses par catégorie, aperçu des factures, tableau de bord par appartement et cycle de statut des réclamations (`Ouverte`, `En cours`, `Résolue`).

@@ -1,35 +1,26 @@
-# Personas — Cabinet Médical & Téléconsultation
+# Personas — SyndicPro
 
-## 1. Persona Primaire 1 — Yassine (Patient)
-- **Âge :** 28 ans · **Profil :** Salarié à Tanger, utilise principalement son smartphone.
-- **Citation :** « Je veux réserver une téléconsultation en 2 minutes entre deux réunions. »
+## 1. Persona Primaire 1 — Karim (Syndic de l'immeuble)
+- **Âge :** 42 ans · **Profil :** Syndic bénévole ou gestionnaire d'un immeuble de 24 appartements à Tanger.
+- **Citation :** « Je veux gérer les cotisations, publier les factures et suivre les réclamations au même endroit. »
 - **Objectifs :**
-  - Trouver rapidement un médecin généraliste ou spécialiste disponible.
-  - Choisir entre consultation au cabinet et téléconsultation vidéo.
-  - Consulter l'historique et le statut de ses rendez-vous.
+  - Enregistrer rapidement les appartements (`number`, `floor`, `monthly_fee`) et les résidents associés.
+  - Suivre les cotisations mensuelles (`month`, `amount`, `status`, `paid_at`) et identifier les retards.
+  - Publier chaque dépense avec sa catégorie et la photo du reçu (`receipt_image`).
+  - Mettre à jour le statut des réclamations envoyées par les habitants.
 - **Frustrations :**
-  - Lignes téléphoniques occupées le matin.
-  - Impossibilité de voir les créneaux libres sans appeler.
-- **Scénario d'usage :** Yassine ouvre la plateforme sur mobile, filtre par spécialité *Médecine Générale* et *Téléconsultation*, choisit un créneau à 16h30 et confirme sa réservation.
+  - Cahiers papier et fichiers Excel difficiles à partager.
+  - Appels répétés des résidents demandant des justificatifs de dépenses.
+- **Scénario d'usage :** Karim se connecte à son espace syndic, marque la cotisation d'octobre de l'appartement 12 comme payée, ajoute une facture d'entretien ascenseur avec photo et passe une réclamation en statut *En cours*.
 
-## 2. Persona Primaire 2 — Dr. Salma (Médecin)
-- **Âge :** 36 ans · **Profil :** Médecin généraliste pratiquant au cabinet et à distance.
-- **Citation :** « Je veux un planning clair avec mes créneaux cabinet et vidéo bien séparés. »
+## 2. Persona Primaire 2 — Salma (Résidente / Copropriétaire)
+- **Âge :** 34 ans · **Profil :** Propriétaire occupante, utilise principalement son smartphone.
+- **Citation :** « Je veux consulter les dépenses de l'immeuble avec les photos des factures et envoyer mes réclamations en 1 minute. »
 - **Objectifs :**
-  - Définir ses plages horaires hebdomadaires en toute autonomie.
-  - Valider ou reporter les rendez-vous et lancer la téléconsultation.
-  - Rédiger un compte-rendu succinct après la séance.
+  - Vérifier le statut de ses cotisations mensuelles.
+  - Consulter la liste des dépenses de l'immeuble et afficher les reçus photo.
+  - Envoyer une réclamation avec titre, description et photo du problème.
 - **Frustrations :**
-  - Patients qui oublient leur rendez-vous ou se trompent d'horaire.
-  - Outils dispersés entre agenda papier et messagerie.
-- **Scénario d'usage :** Dr. Salma ouvre son tableau de bord le matin, consulte la liste de ses rendez-vous du jour et clique sur le lien de téléconsultation à l'heure prévue.
-
-## 3. Persona Secondaire — Nadia (Administratrice / Secrétaire)
-- **Âge :** 32 ans · **Profil :** Responsable de l'accueil et de la coordination du cabinet.
-- **Citation :** « Je veux superviser les plannings et gérer les comptes sans complexité. »
-- **Objectifs :**
-  - Ajouter ou mettre à jour les fiches médecins et les spécialités.
-  - Gérer les rôles et débloquer les situations urgentes.
-- **Frustrations :**
-  - Doublons de rendez-vous lors des périodes d'affluence.
-  - Difficulté à suivre les annulations de dernière minute.
+  - Absence de visibilité sur l'utilisation du budget de la copropriété.
+  - Aucune trace écrite lorsqu'un problème est signalé par téléphone.
+- **Scénario d'usage :** Salma ouvre SyndicPro sur mobile, consulte la dernière facture d'électricité dans les dépenses, puis soumet une réclamation avec photo pour une ampoule grillée au 3e étage.
