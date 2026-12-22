@@ -11,7 +11,7 @@
 - **Frustrations :**
   - Cahiers papier et fichiers Excel difficiles à partager.
   - Appels répétés des résidents demandant des justificatifs de dépenses.
-- **Scénario d'usage :** Karim se connecte sur `/login` en choisissant **Syndic**, marque la cotisation de décembre de l'appartement 12 comme payée, ajoute une facture d'ascenseur avec photo et passe une réclamation en statut *En cours*.
+- **Scénario d'usage :** Karim se connecte sur `/login` (redirigé automatiquement vers `/syndic` selon son rôle), marque la cotisation de décembre de l'appartement 12 comme payée, ajoute une facture d'ascenseur avec photo et passe une réclamation en statut *En cours*.
 
 ## 2. Persona Primaire 2 — Salma (Résidente / Copropriétaire)
 - **Âge :** 34 ans · **Profil :** Propriétaire occupante, utilise principalement son smartphone.
@@ -23,4 +23,4 @@
 - **Frustrations :**
   - Absence de visibilité sur l'utilisation du budget de la copropriété.
   - Aucune trace écrite lorsqu'un problème est signalé par téléphone.
-- **Scénario d'usage :** Salma se connecte sur `/login` en choisissant **Résident**, vérifie sa cotisation de décembre, consulte la dernière facture d'électricité, puis soumet une réclamation avec photo pour une ampoule grillée au 3e étage.
+- **Scénario d'usage :** Salma se connecte sur `/login` (redirigée automatiquement vers `/resident` selon son rôle), vérifie sa cotisation de décembre, consulte la dernière facture d'électricité, puis soumet une réclamation avec photo pour une ampoule grillée au 3e étage.

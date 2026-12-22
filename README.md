@@ -26,16 +26,9 @@ Application web responsive pour la **gestion d'un immeuble (Gestion Syndic)**. E
 - [docs/](./docs/) : cadrage, vision produit, analyse, architecture et conception.
 - [scrum/](./scrum/) : Product Backlog.
 - [sprints/](./sprints/) : fiches de sprint, revues et rétrospectives.
-- [src/](./src/) : code de l'application Laravel.
+- [src/](./src/) : dossier réservé au code de l'application Laravel (vide en Sprint 0, initialisé en Sprint 1).
 
 ---
 
-## 5. Démarrage rapide (Sprint 0)
-```bash
-cd src
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate
-php artisan test
-```
+## 5. État actuel (Sprint 0)
+Le Sprint 0 est consacré au cadrage, à l'analyse, à la conception et à la maquette. Le dossier `src/` reste vide jusqu'au démarrage du **Sprint 1**.

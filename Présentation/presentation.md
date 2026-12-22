@@ -226,7 +226,7 @@ Encadrant : ES-Sarraj Fouad
 ## Réalisation (Sprint 0)
 
 - Dépôt Git structuré (`docs/`, `scrum/`, `sprints/`, `Rapport/`, `Présentation/`).
-- Environnement **Laravel 13** installé dans `src/`.
+- Dossier `src/` vide en Sprint 0 (le développement **Laravel 13** débute en **Sprint 1**).
 - Base documentaire et maquette validées pour démarrer le **Sprint 1**.
 
 ---

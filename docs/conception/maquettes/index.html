@@ -54,8 +54,8 @@
       <nav class="hidden items-center gap-8 text-sm font-medium text-[#5e554a] md:flex">
         <a href="#apercu" class="ease-ui transition-colors hover:text-[#1f1b16]">Aperçu</a>
         <a href="#espaces" class="ease-ui transition-colors hover:text-[#1f1b16]">Espaces</a>
-        <a href="#infos" class="ease-ui transition-colors hover:text-[#1f1b16]">Immeuble</a>
-        <button type="button" @click="loginOpen = true"
+        <a href="#annonces" class="ease-ui transition-colors hover:text-[#1f1b16]">Annonces</a>
+        <button type="button" @click="openLogin()"
           class="ease-ui rounded-lg bg-[#9a3412] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#7c2d12] active:scale-[0.98]">
           Connexion
         </button>
@@ -73,25 +73,25 @@
       <div class="flex flex-col gap-2 text-sm font-medium text-[#5e554a]">
         <a href="#apercu" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Aperçu</a>
         <a href="#espaces" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Espaces</a>
-        <a href="#infos" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Immeuble</a>
-        <button type="button" @click="mobileMenu=false; loginOpen=true" class="mt-1 rounded-lg bg-[#9a3412] px-3 py-2.5 text-center text-white">Connexion</button>
+        <a href="#annonces" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Annonces</a>
+        <button type="button" @click="mobileMenu=false; openLogin()" class="mt-1 rounded-lg bg-[#9a3412] px-3 py-2.5 text-center text-white">Connexion</button>
       </div>
     </div>
   </header>
 
-  <!-- Hero: Asymmetric Split (Public Home) -->
+  <!-- Hero: Asymmetric Split (Public Home — No Personal Data) -->
   <section id="apercu" class="border-b border-[#1f1b16]/10 py-12 lg:py-20">
     <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:px-8">
       <div class="lg:col-span-7">
         <p class="font-mono-num text-xs text-[#7b7266]">Résidence Al-Manar · Tanger · 24 appartements</p>
         <h1 class="mt-4 text-4xl font-medium tracking-[-0.02em] text-[#1f1b16] sm:text-5xl sm:leading-[1.06]">
-          Le suivi des appartements et des cotisations, sans cahier papier
+          Gestion transparente de votre immeuble, sans cahier papier
         </h1>
         <p class="mt-5 max-w-xl text-base leading-7 text-[#5e554a] sm:text-lg">
-          Gestion Syndic centralise les appartements, les résidents et les encaissements mensuels dans un espace clair, réservé aux membres de la résidence.
+          Suivez les cotisations mensuelles, les dépenses avec justificatifs, les réclamations et les annonces de la résidence dans un espace unique réservé aux membres.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-3">
-          <button type="button" @click="loginOpen = true"
+          <button type="button" @click="openLogin()"
             class="ease-ui inline-flex h-11 items-center justify-center rounded-lg bg-[#9a3412] px-5 text-sm font-medium text-white transition-colors hover:bg-[#7c2d12] active:scale-[0.98]">
             Se connecter
           </button>
@@ -102,15 +102,15 @@
         </div>
       </div>
 
-      <!-- Hero Moment: Aggregated Public Building Summary (No personal data) -->
+      <!-- Hero Card: Public Aggregated Summary -->
       <div class="lg:col-span-5">
-        <div class="rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6 shadow-[0_8px_24px_rgba(31,27,22,0.05)]">
+        <div class="rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
           <div class="flex items-center justify-between border-b border-[#1f1b16]/10 pb-4">
             <div>
               <p class="text-xs text-[#7b7266]">Synthèse publique</p>
               <p class="mt-0.5 text-sm font-medium text-[#1f1b16]">Décembre 2026</p>
             </div>
-            <span class="font-mono-num rounded-md bg-[#efe9df] px-2.5 py-1 text-xs font-medium text-[#1f1b16]">19 / 24 appts</span>
+            <span class="font-mono-num rounded-md bg-[#efe9df] px-2.5 py-1 text-xs font-medium text-[#1f1b16]">SYN-2026-12</span>
           </div>
 
           <div class="mt-5">
@@ -124,94 +124,179 @@
             <p class="mt-2 text-xs text-[#7b7266]">79% du montant mensuel attendu (14 400 MAD)</p>
           </div>
 
-          <div class="mt-6 flex items-center gap-3 rounded-xl border border-dashed border-[#1f1b16]/20 bg-[#f7f4ee] p-4 text-xs text-[#5e554a]">
+          <div class="mt-5 grid grid-cols-2 gap-3 border-t border-dashed border-[#1f1b16]/20 pt-4 text-xs">
+            <div>
+              <p class="text-[#7b7266]">Dépenses du mois</p>
+              <p class="font-mono-num mt-1 text-sm font-medium text-[#1f1b16]">4 850 MAD</p>
+            </div>
+            <div>
+              <p class="text-[#7b7266]">Solde de l'immeuble</p>
+              <p class="font-mono-num mt-1 text-sm font-medium text-[#166534]">6 550 MAD</p>
+            </div>
+          </div>
+
+          <div class="mt-5 flex items-center gap-3 rounded-xl border border-dashed border-[#1f1b16]/20 bg-[#f7f4ee] p-3.5 text-xs text-[#5e554a]">
             <svg class="h-4 w-4 shrink-0 text-[#7b7266]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <rect x="4" y="11" width="16" height="9" rx="2"/>
               <path stroke-linecap="round" d="M8 11V7a4 4 0 0 1 8 0v4"/>
             </svg>
-            <span>Les noms, téléphones et détails par appartement sont accessibles uniquement après connexion.</span>
+            <span>Aucune donnée personnelle affichée. Connectez-vous pour accéder à votre espace.</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Compact Metrics Strip -->
+  <!-- Compact Metrics Strip (Aggregated Public Data) -->
   <section class="border-b border-[#1f1b16]/10 bg-[#fdfbf7]">
-    <div class="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[#1f1b16]/10 px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[#1f1b16]/10 px-6 sm:grid-cols-2 lg:grid-cols-4 sm:divide-x sm:divide-y-0 lg:px-8">
       <div class="py-6 sm:pe-6">
         <p class="text-xs text-[#7b7266]">Cotisations encaissées</p>
-        <p class="tabular mt-2 text-3xl font-medium text-[#1f1b16]">11 400 MAD</p>
-        <p class="mt-1 text-xs text-[#166534]">+2 appartements vs novembre</p>
+        <p class="tabular mt-2 text-2xl font-medium text-[#1f1b16]">11 400 MAD</p>
+        <p class="mt-1 text-xs text-[#166534]">Décembre 2026</p>
       </div>
       <div class="py-6 sm:px-6">
-        <p class="text-xs text-[#7b7266]">Appartements à jour</p>
-        <p class="tabular mt-2 text-3xl font-medium text-[#1f1b16]">19 / 24</p>
-        <p class="mt-1 text-xs text-[#5e554a]">5 appartements en attente</p>
+        <p class="text-xs text-[#7b7266]">Dépenses justifiées</p>
+        <p class="tabular mt-2 text-2xl font-medium text-[#1f1b16]">4 850 MAD</p>
+        <p class="mt-1 text-xs text-[#5e554a]">5 factures publiées</p>
+      </div>
+      <div class="py-6 sm:px-6">
+        <p class="text-xs text-[#7b7266]">Solde disponible</p>
+        <p class="tabular mt-2 text-2xl font-medium text-[#166534]">6 550 MAD</p>
+        <p class="mt-1 text-xs text-[#5e554a]">Cotisations − dépenses</p>
       </div>
       <div class="py-6 sm:ps-6">
-        <p class="text-xs text-[#7b7266]">Reste à percevoir</p>
-        <p class="tabular mt-2 text-3xl font-medium text-[#9a3412]">3 000 MAD</p>
-        <p class="mt-1 text-xs text-[#5e554a]">Échéance décembre 2026</p>
+        <p class="text-xs text-[#7b7266]">Appartements à jour</p>
+        <p class="tabular mt-2 text-2xl font-medium text-[#1f1b16]">19 / 24</p>
+        <p class="mt-1 text-xs text-[#b45309]">5 en attente</p>
       </div>
     </div>
   </section>
 
   <!-- Two Dedicated Spaces -->
-  <main id="espaces" class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
-    <div class="max-w-2xl">
-      <h2 class="text-2xl font-medium tracking-tight text-[#1f1b16]">Un espace adapté à chaque rôle</h2>
-      <p class="mt-1 text-sm text-[#5e554a]">Une seule page de connexion vous redirige automatiquement selon votre rôle : Syndic ou Résident</p>
-    </div>
+  <main class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
+    <section id="espaces">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-medium tracking-tight text-[#1f1b16]">Un espace selon votre rôle</h2>
+        <p class="mt-1 text-sm text-[#5e554a]">Connectez-vous sur <span class="font-mono-num">/login</span> : votre rôle (<span class="font-mono-num">users.role</span>) vous redirige automatiquement vers votre espace.</p>
+      </div>
 
-    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-      <article class="flex flex-col justify-between rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
-        <div>
-          <p class="font-mono-num text-xs text-[#9a3412]">/syndic</p>
-          <h3 class="mt-2 text-lg font-medium text-[#1f1b16]">Espace Syndic</h3>
-          <ul class="mt-4 space-y-2.5 text-sm text-[#5e554a]">
-            <li>Créer les comptes des résidents et gérer les appartements</li>
-            <li>Générer les cotisations du mois en un clic (<span class="font-mono-num">YYYY-MM</span>)</li>
-            <li>Valider les paiements en MAD et réinitialiser un mot de passe</li>
-          </ul>
-        </div>
-        <button type="button" @click="loginOpen = true"
-          class="ease-ui mt-6 h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
-          Se connecter
-        </button>
-      </article>
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <article class="flex flex-col justify-between rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
+          <div>
+            <div class="flex items-center justify-between border-b border-dashed border-[#1f1b16]/15 pb-3">
+              <p class="font-mono-num text-xs text-[#9a3412]">/syndic</p>
+              <span class="font-mono-num text-xs text-[#7b7266]">Rôle : syndic</span>
+            </div>
+            <h3 class="mt-4 text-lg font-medium text-[#1f1b16]">Espace Syndic</h3>
+            <ul class="mt-3 space-y-2 text-sm text-[#5e554a]">
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#9a3412]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Gérer les résidents et les appartements</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#9a3412]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Générer et valider les cotisations mensuelles (<span class="font-mono-num">YYYY-MM</span>)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#9a3412]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Publier les dépenses avec photo du reçu et les annonces</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#9a3412]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Traiter les réclamations (Ouverte, En cours, Résolue)</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" @click="openLogin()"
+            class="ease-ui mt-6 h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
+            Accéder via /login
+          </button>
+        </article>
 
-      <article class="flex flex-col justify-between rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
+        <article class="flex flex-col justify-between rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
+          <div>
+            <div class="flex items-center justify-between border-b border-dashed border-[#1f1b16]/15 pb-3">
+              <p class="font-mono-num text-xs text-[#7b7266]">/resident</p>
+              <span class="font-mono-num text-xs text-[#7b7266]">Rôle : resident</span>
+            </div>
+            <h3 class="mt-4 text-lg font-medium text-[#1f1b16]">Espace Résident</h3>
+            <ul class="mt-3 space-y-2 text-sm text-[#5e554a]">
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#166534]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Consulter son appartement et ses cotisations (<span class="text-[#166534]">Payée</span> / <span class="text-[#b45309]">En attente</span>)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#166534]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Imprimer sa quittance de paiement</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#166534]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Voir les dépenses de l'immeuble et les photos des factures</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#166534]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Soumettre une réclamation avec photo et lire les annonces</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" @click="openLogin()"
+            class="ease-ui mt-6 h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
+            Accéder via /login
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Public Announcements Preview -->
+    <section id="annonces" class="mt-14 border-t border-[#1f1b16]/10 pt-12">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
-          <p class="font-mono-num text-xs text-[#7b7266]">/resident</p>
-          <h3 class="mt-2 text-lg font-medium text-[#1f1b16]">Espace Résident</h3>
-          <ul class="mt-4 space-y-2.5 text-sm text-[#5e554a]">
-            <li>Consulter les informations de son appartement et son montant mensuel</li>
-            <li>Vérifier l'historique des cotisations (<span class="text-[#166534]">Payée</span> / <span class="text-[#b45309]">En attente</span>)</li>
-            <li>Imprimer sa quittance et modifier son mot de passe</li>
-          </ul>
+          <h2 class="text-2xl font-medium tracking-tight text-[#1f1b16]">Annonces générales</h2>
+          <p class="mt-1 text-sm text-[#5e554a]">Informations publiques de la résidence (sans données nominatives).</p>
         </div>
-        <button type="button" @click="loginOpen = true"
-          class="ease-ui mt-6 h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
-          Se connecter
-        </button>
-      </article>
-    </div>
+        <span class="font-mono-num text-xs text-[#7b7266]">2 annonces actives</span>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <article class="rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
+          <div class="flex items-center justify-between border-b border-dashed border-[#1f1b16]/15 pb-3 text-xs text-[#7b7266]">
+            <span class="font-mono-num">ANN-2026-12-02</span>
+            <span>18 Décembre 2026</span>
+          </div>
+          <h3 class="mt-4 text-base font-medium text-[#1f1b16]">Maintenance de l'ascenseur</h3>
+          <p class="mt-2 text-sm leading-6 text-[#5e554a]">
+            Une intervention de contrôle est prévue mardi de 09h00 à 11h00. Merci de prendre vos dispositions.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
+          <div class="flex items-center justify-between border-b border-dashed border-[#1f1b16]/15 pb-3 text-xs text-[#7b7266]">
+            <span class="font-mono-num">ANN-2026-12-01</span>
+            <span>05 Décembre 2026</span>
+          </div>
+          <h3 class="mt-4 text-base font-medium text-[#1f1b16]">Réunion trimestrielle de la copropriété</h3>
+          <p class="mt-2 text-sm leading-6 text-[#5e554a]">
+            Le bilan financier du trimestre et les travaux prioritaires seront présentés dans le hall principal à 18h30.
+          </p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
-  <footer id="infos" class="border-t border-[#1f1b16]/10 bg-[#f7f4ee] py-8 text-sm text-[#7b7266]">
+  <footer class="border-t border-[#1f1b16]/10 bg-[#f7f4ee] py-8 text-sm text-[#7b7266]">
     <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-6 sm:flex-row lg:px-8">
       <p class="font-medium text-[#1f1b16]">Gestion Syndic · Résidence Al-Manar, Tanger</p>
       <p>Maquette Accueil · Sprint 0</p>
     </div>
   </footer>
 
-  <!-- Unified /login Preview Modal (Role Selector: Syndic | Résident) -->
+  <!-- Unified /login Preview Modal (Automatic Redirection by users.role) -->
   <div x-show="loginOpen" x-transition.opacity @keydown.escape.window="loginOpen = false"
     role="dialog" aria-modal="true" aria-labelledby="login-title"
     class="fixed inset-0 z-50 flex items-center justify-center bg-[#1f1b16]/50 p-4" style="display: none;">
-    <div @click.outside="loginOpen = false" class="w-full max-w-md rounded-2xl border border-[#1f1b16]/15 bg-[#fdfbf7] p-6 shadow-[0_8px_24px_rgba(31,27,22,0.12)]">
+    <div @click.outside="loginOpen = false" class="w-full max-w-md rounded-2xl border border-[#1f1b16]/15 bg-[#fdfbf7] p-6">
       <div class="flex items-start justify-between gap-4">
         <div>
           <p class="font-mono-num text-xs text-[#7b7266]">/login</p>
@@ -237,8 +322,12 @@
             class="mt-1.5 h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-white px-3 text-sm text-[#1f1b16] focus:border-[#9a3412] focus:outline-none">
         </div>
 
+        <p class="rounded-lg border border-dashed border-[#1f1b16]/20 bg-[#f7f4ee] px-3 py-2 text-xs text-[#5e554a]">
+          Après authentification, votre rôle (<span class="font-mono-num">syndic</span> ou <span class="font-mono-num">resident</span>) détermine automatiquement votre redirection.
+        </p>
+
         <div x-show="submitted" class="rounded-lg border border-[#166534]/30 bg-[#166534]/10 p-3 text-xs text-[#166534]" style="display: none;">
-          Redirection automatique selon votre rôle (<span class="font-mono-num font-medium">/syndic</span> ou <span class="font-mono-num font-medium">/resident</span>)
+          Simulation validée : redirection automatique vers <span class="font-mono-num font-medium">/syndic</span> ou <span class="font-mono-num font-medium">/resident</span> selon <span class="font-mono-num">users.role</span>.
         </div>
 
         <button type="submit"
@@ -254,8 +343,11 @@
       return {
         mobileMenu: false,
         loginOpen: false,
-        role: 'syndic',
-        submitted: false
+        submitted: false,
+        openLogin() {
+          this.submitted = false;
+          this.loginOpen = true;
+        }
       }
     }
   </script>

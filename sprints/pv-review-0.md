@@ -1,7 +1,7 @@
 # Revue du Sprint 0 — Gestion Syndic
 
 ## 1. Informations
-- **Sprint :** Sprint 0 — Préparation, cadrage et socle Laravel.
+- **Sprint :** Sprint 0 — Préparation, cadrage et maquette.
 - **Date :** 2026-12-20.
 - **Participants :** Product Owner, Scrum Master, Équipe de développement.
 - **But :** Valider les livrables du Sprint 0 et décider du passage au Sprint 1.
@@ -19,7 +19,7 @@ La maquette d'accueil est disponible dans [docs/conception/maquettes/index.html]
 - **Cadrage & Produit :** [note-cadrage.md](../docs/cadrage/note-cadrage.md), [stack-technique.md](../docs/cadrage/stack-technique.md), [vision-produit.md](../docs/produit/vision-produit.md) — acceptés.
 - **Backlog :** [product-backlog.md](../scrum/product-backlog.md) (Epics E1 à E4, US-01 à US-10) — accepté.
 - **Analyse & Conception :** [empathie.md](../docs/analyse/empathie.md), [personas.md](../docs/analyse/personas.md), [user-flow.md](../docs/conception/user-flow.md), [ui-kit.md](../docs/conception/ui-kit.md) — acceptés.
-- **Socle Laravel (`src/`) :** Laravel v13.48.0 (PHP 8.5.12), route `/hello` (`HelloWorldController` + `hello.blade.php`).
+- **Dossier `src/` :** volontairement vide en Sprint 0 (initialisation Laravel 13 prévue en Sprint 1).
 
 ## 4. Décision
 - **Décision : GO** — Le Sprint 0 est validé ; l'équipe peut démarrer le Sprint 1.

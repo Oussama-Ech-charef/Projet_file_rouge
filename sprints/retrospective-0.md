@@ -10,7 +10,7 @@
 ### Ce qui a bien marché
 - Le cadrage (Note de cadrage, Vision, Backlog) a clarifié le périmètre autour des 6 tables (`users`, `appartements`, `cotisations`, `depenses`, `reclamations`, `annonces`).
 - La maquette interactive (Tailwind CSS + Alpine.js) a permis de valider le suivi des cotisations par appartement et la lecture des quittances sur mobile et desktop.
-- Le socle Laravel 13 et le premier test `HelloWorldTest.php` ont été mis en place.
+- Le dossier `src/` est resté vide comme prévu pour séparer la phase de conception de la phase de développement.
 
 ### Ce qui a été difficile
 - La configuration locale de MySQL nécessite la création manuelle des bases de données et l'installation des dépendances (`composer install`) dans un nouvel environnement.

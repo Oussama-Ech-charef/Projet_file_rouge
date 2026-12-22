@@ -15,6 +15,5 @@ Préparer le socle documentaire, fonctionnel et technique du projet autour des *
 - [x] Dépôt Git initialisé et `README.md` rédigé.
 - [x] Note de Cadrage, Stack Technique, Vision Produit et Product Backlog prêts.
 - [x] Carte d'empathie, Personas, User Flow, UI Kit et maquette HTML responsive terminés.
-- [x] Laravel 13 installé dans `src/`, `.env` et `.env.testing` configurés.
-- [x] Route `/hello` (`HelloWorldController`, `hello.blade.php`) et `HelloWorldTest.php` validés par `php artisan test`.
+- [x] Dossier `src/` laissé vide en Sprint 0 (le code Laravel 13 démarrera en Sprint 1).
 - [x] Revue et rétrospective du Sprint 0 rédigées.
