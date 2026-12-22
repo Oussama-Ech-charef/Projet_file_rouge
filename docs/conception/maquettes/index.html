@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gestion Syndic — Appartements &amp; Cotisations</title>
+  <title>Gestion Syndic — Accueil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,7 +19,6 @@
       --text-muted: #7b7266;
       --accent: #9a3412;
       --accent-hover: #7c2d12;
-      --hairline: rgba(31, 27, 22, 0.09);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
     body {
@@ -40,7 +39,7 @@
     }
   </style>
 </head>
-<body class="antialiased" x-data="syndicApp()">
+<body class="antialiased" x-data="homeApp()">
 
   <!-- Header -->
   <header class="sticky top-0 z-40 border-b border-[#1f1b16]/10 bg-[#f7f4ee]/95 backdrop-blur-sm">
@@ -53,12 +52,13 @@
       </a>
 
       <nav class="hidden items-center gap-8 text-sm font-medium text-[#5e554a] md:flex">
-        <a href="#cotisations" class="ease-ui transition-colors hover:text-[#1f1b16]">Cotisations</a>
-        <a href="#appartements" class="ease-ui transition-colors hover:text-[#1f1b16]">Appartements</a>
+        <a href="#apercu" class="ease-ui transition-colors hover:text-[#1f1b16]">Aperçu</a>
+        <a href="#espaces" class="ease-ui transition-colors hover:text-[#1f1b16]">Espaces</a>
         <a href="#infos" class="ease-ui transition-colors hover:text-[#1f1b16]">Immeuble</a>
-        <a href="#login" class="ease-ui rounded-lg border border-[#1f1b16]/15 bg-[#fdfbf7] px-4 py-2 text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
+        <button type="button" @click="loginOpen = true"
+          class="ease-ui rounded-lg bg-[#9a3412] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#7c2d12] active:scale-[0.98]">
           Connexion
-        </a>
+        </button>
       </nav>
 
       <button type="button" @click="mobileMenu = !mobileMenu" :aria-expanded="mobileMenu" aria-label="Ouvrir le menu"
@@ -71,16 +71,16 @@
 
     <div x-show="mobileMenu" x-transition.opacity class="border-t border-[#1f1b16]/10 bg-[#fdfbf7] px-6 py-4 md:hidden" style="display: none;">
       <div class="flex flex-col gap-2 text-sm font-medium text-[#5e554a]">
-        <a href="#cotisations" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Cotisations</a>
-        <a href="#appartements" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Appartements</a>
+        <a href="#apercu" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Aperçu</a>
+        <a href="#espaces" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Espaces</a>
         <a href="#infos" @click="mobileMenu=false" class="rounded-lg px-3 py-2 hover:bg-[#efe9df] hover:text-[#1f1b16]">Immeuble</a>
-        <a href="#login" @click="mobileMenu=false" class="mt-1 rounded-lg bg-[#9a3412] px-3 py-2.5 text-center text-white">Connexion</a>
+        <button type="button" @click="mobileMenu=false; loginOpen=true" class="mt-1 rounded-lg bg-[#9a3412] px-3 py-2.5 text-center text-white">Connexion</button>
       </div>
     </div>
   </header>
 
-  <!-- Hero: Asymmetric Split -->
-  <section class="border-b border-[#1f1b16]/10 py-12 lg:py-20">
+  <!-- Hero: Asymmetric Split (Public Home) -->
+  <section id="apercu" class="border-b border-[#1f1b16]/10 py-12 lg:py-20">
     <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:px-8">
       <div class="lg:col-span-7">
         <p class="font-mono-num text-xs text-[#7b7266]">Résidence Al-Manar · Tanger · 24 appartements</p>
@@ -88,24 +88,26 @@
           Le suivi des appartements et des cotisations, sans cahier papier
         </h1>
         <p class="mt-5 max-w-xl text-base leading-7 text-[#5e554a] sm:text-lg">
-          Gestion Syndic permet au syndic d'administrer les résidents, les appartements et les encaissements mensuels, et à chaque habitant de vérifier son statut en ligne.
+          Gestion Syndic centralise les appartements, les résidents et les encaissements mensuels dans un espace clair, réservé aux membres de la résidence.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a href="#cotisations" class="ease-ui inline-flex h-11 items-center justify-center rounded-lg bg-[#9a3412] px-5 text-sm font-medium text-white transition-colors hover:bg-[#7c2d12] active:scale-[0.98]">
-            Consulter les cotisations
-          </a>
-          <a href="#appartements" class="ease-ui inline-flex h-11 items-center justify-center rounded-lg border border-[#1f1b16]/15 bg-[#fdfbf7] px-5 text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df] active:scale-[0.98]">
-            Voir les appartements
+          <button type="button" @click="loginOpen = true"
+            class="ease-ui inline-flex h-11 items-center justify-center rounded-lg bg-[#9a3412] px-5 text-sm font-medium text-white transition-colors hover:bg-[#7c2d12] active:scale-[0.98]">
+            Se connecter
+          </button>
+          <a href="#espaces"
+            class="ease-ui inline-flex h-11 items-center justify-center rounded-lg border border-[#1f1b16]/15 bg-[#fdfbf7] px-5 text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df] active:scale-[0.98]">
+            Découvrir les espaces
           </a>
         </div>
       </div>
 
-      <!-- Hero Moment: Live Collection Ledger -->
+      <!-- Hero Moment: Aggregated Public Building Summary (No personal data) -->
       <div class="lg:col-span-5">
         <div class="rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6 shadow-[0_8px_24px_rgba(31,27,22,0.05)]">
           <div class="flex items-center justify-between border-b border-[#1f1b16]/10 pb-4">
             <div>
-              <p class="text-xs text-[#7b7266]">Période en cours</p>
+              <p class="text-xs text-[#7b7266]">Synthèse publique</p>
               <p class="mt-0.5 text-sm font-medium text-[#1f1b16]">Décembre 2026</p>
             </div>
             <span class="font-mono-num rounded-md bg-[#efe9df] px-2.5 py-1 text-xs font-medium text-[#1f1b16]">19 / 24 appts</span>
@@ -122,15 +124,12 @@
             <p class="mt-2 text-xs text-[#7b7266]">79% du montant mensuel attendu (14 400 MAD)</p>
           </div>
 
-          <div class="mt-6 rounded-xl border border-dashed border-[#1f1b16]/20 bg-[#f7f4ee] p-4">
-            <div class="flex items-center justify-between text-xs text-[#7b7266]">
-              <span>Dernier paiement enregistré</span>
-              <span class="font-mono-num">COT-2026-12-01</span>
-            </div>
-            <div class="mt-2 flex items-baseline justify-between gap-4">
-              <p class="text-sm font-medium text-[#1f1b16]">Appt 12 · Salma Bennani</p>
-              <span class="font-mono-num shrink-0 text-sm font-medium text-[#166534]">600 MAD</span>
-            </div>
+          <div class="mt-6 flex items-center gap-3 rounded-xl border border-dashed border-[#1f1b16]/20 bg-[#f7f4ee] p-4 text-xs text-[#5e554a]">
+            <svg class="h-4 w-4 shrink-0 text-[#7b7266]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="9" rx="2"/>
+              <path stroke-linecap="round" d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+            <span>Les noms, téléphones et détails par appartement sont accessibles uniquement après connexion.</span>
           </div>
         </div>
       </div>
@@ -158,124 +157,67 @@
     </div>
   </section>
 
-  <!-- Cotisations par appartement -->
-  <main id="cotisations" class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
-    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <div>
-        <h2 class="text-2xl font-medium tracking-tight text-[#1f1b16]">Cotisations — Décembre 2026</h2>
-        <p class="mt-1 text-sm text-[#5e554a]">Suivez les paiements mensuels par appartement et consultez les quittances</p>
-      </div>
-      <div class="relative w-full md:w-72">
-        <label for="search-appt" class="sr-only">Rechercher</label>
-        <svg class="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b7266]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"/>
-          <path stroke-linecap="round" d="m20 20-3.5-3.5"/>
-        </svg>
-        <input id="search-appt" type="search" x-model="search" placeholder="Rechercher"
-          class="h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-[#fdfbf7] pe-3 ps-9 text-sm text-[#1f1b16] placeholder:text-[#7b7266] focus:border-[#9a3412] focus:outline-none">
-      </div>
+  <!-- Two Dedicated Spaces -->
+  <main id="espaces" class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
+    <div class="max-w-2xl">
+      <h2 class="text-2xl font-medium tracking-tight text-[#1f1b16]">Un espace adapté à chaque rôle</h2>
+      <p class="mt-1 text-sm text-[#5e554a]">Connectez-vous sur une seule page en choisissant votre profil : Syndic ou Résident</p>
     </div>
 
-    <!-- Status filters -->
-    <div class="mt-6 flex flex-wrap items-center gap-2">
-      <template x-for="st in statuses" :key="st">
-        <button type="button" @click="selectedStatus = st"
-          :class="selectedStatus === st ? 'bg-[#9a3412] text-white border-[#9a3412]' : 'border-[#1f1b16]/15 bg-[#fdfbf7] text-[#5e554a] hover:bg-[#efe9df] hover:text-[#1f1b16]'"
-          class="ease-ui rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors" x-text="st">
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <article class="flex flex-col justify-between rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
+        <div>
+          <p class="font-mono-num text-xs text-[#9a3412]">/syndic</p>
+          <h3 class="mt-2 text-lg font-medium text-[#1f1b16]">Espace Syndic</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-[#5e554a]">
+            <li>Créer les comptes des résidents et gérer les appartements</li>
+            <li>Générer les cotisations du mois en un clic (<span class="font-mono-num">YYYY-MM</span>)</li>
+            <li>Valider les paiements en MAD et réinitialiser un mot de passe</li>
+          </ul>
+        </div>
+        <button type="button" @click="role = 'syndic'; loginOpen = true"
+          class="ease-ui mt-6 h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
+          Accéder en tant que Syndic
         </button>
-      </template>
-    </div>
+      </article>
 
-    <!-- Cotisations Grid -->
-    <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2" x-show="filteredItems.length > 0">
-      <template x-for="item in filteredItems" :key="item.id">
-        <article class="flex flex-col justify-between rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
-          <div>
-            <div class="flex items-center justify-between gap-4 text-xs text-[#7b7266]">
-              <span x-text="item.floor"></span>
-              <span class="inline-flex items-center gap-1.5 font-medium"
-                :class="item.status === 'Payée' ? 'text-[#166534]' : 'text-[#b45309]'">
-                <span class="h-1.5 w-1.5 rounded-full" :class="item.status === 'Payée' ? 'bg-[#166534]' : 'bg-[#b45309]'" aria-hidden="true"></span>
-                <span x-text="item.status"></span>
-              </span>
-            </div>
-            <div class="mt-3 flex items-baseline justify-between gap-4">
-              <h3 class="text-lg font-medium text-[#1f1b16]" x-text="'Appartement ' + item.number"></h3>
-              <span class="font-mono-num shrink-0 text-base font-medium text-[#1f1b16]" x-text="item.amount"></span>
-            </div>
-            <p class="mt-1 text-sm text-[#5e554a]" x-text="item.resident + ' · ' + item.phone"></p>
-          </div>
-
-          <div class="mt-5 flex items-center justify-between border-t border-dashed border-[#1f1b16]/15 pt-4">
-            <span class="font-mono-num text-xs text-[#7b7266]" x-text="item.paidAt ? 'Payée le ' + item.paidAt : 'En attente de règlement'"></span>
-            <button type="button" @click="activeItem = item"
-              class="ease-ui inline-flex items-center gap-1.5 rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] px-3 py-1.5 text-xs font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
-              <svg class="h-4 w-4 text-[#5e554a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h10l2 2v16l-3-2-2 2-2-2-2 2-3-2V5l2-2zM9 9h6M9 13h4"/>
-              </svg>
-              <span x-text="item.status === 'Payée' ? 'Voir la quittance' : 'Détails'"></span>
-            </button>
-          </div>
-        </article>
-      </template>
-    </div>
-
-    <!-- Empty state -->
-    <div x-show="filteredItems.length === 0" class="mt-8 rounded-2xl border border-dashed border-[#1f1b16]/20 bg-[#fdfbf7] p-8 text-center" style="display: none;">
-      <p class="text-sm font-medium text-[#1f1b16]">Aucun appartement ne correspond à cette recherche</p>
-      <button type="button" @click="resetFilters()" class="ease-ui mt-3 rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] px-4 py-2 text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
-        Réinitialiser les filtres
-      </button>
+      <article class="flex flex-col justify-between rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
+        <div>
+          <p class="font-mono-num text-xs text-[#7b7266]">/resident</p>
+          <h3 class="mt-2 text-lg font-medium text-[#1f1b16]">Espace Résident</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-[#5e554a]">
+            <li>Consulter les informations de son appartement et son montant mensuel</li>
+            <li>Vérifier l'historique des cotisations (<span class="text-[#166534]">Payée</span> / <span class="text-[#b45309]">En attente</span>)</li>
+            <li>Imprimer sa quittance et modifier son mot de passe</li>
+          </ul>
+        </div>
+        <button type="button" @click="role = 'resident'; loginOpen = true"
+          class="ease-ui mt-6 h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
+          Accéder en tant que Résident
+        </button>
+      </article>
     </div>
   </main>
-
-  <!-- Appartements & Résidents Summary Table -->
-  <section id="appartements" class="border-t border-[#1f1b16]/10 bg-[#fdfbf7] py-12 lg:py-16">
-    <div class="mx-auto max-w-7xl px-6 lg:px-8">
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 class="text-2xl font-medium tracking-tight text-[#1f1b16]">Référentiel des appartements</h2>
-          <p class="mt-1 text-sm text-[#5e554a]">Structure des lots, redevance mensuelle et résident associé</p>
-        </div>
-        <span class="font-mono-num text-xs text-[#7b7266]">4 tables cœur · Sprint 0</span>
-      </div>
-
-      <div class="mt-6 divide-y divide-[#1f1b16]/10 rounded-2xl border border-[#1f1b16]/10 bg-[#f7f4ee]">
-        <template x-for="item in items" :key="'row-' + item.id">
-          <div class="flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p class="text-sm font-medium text-[#1f1b16]" x-text="'Appt ' + item.number + ' — ' + item.resident"></p>
-              <p class="mt-0.5 text-xs text-[#7b7266]" x-text="item.floor + ' · ' + item.email"></p>
-            </div>
-            <div class="flex items-center gap-6">
-              <span class="font-mono-num text-sm font-medium text-[#1f1b16]" x-text="item.amount + ' / mois'"></span>
-              <span class="text-xs font-medium" :class="item.status === 'Payée' ? 'text-[#166534]' : 'text-[#b45309]'" x-text="item.status"></span>
-            </div>
-          </div>
-        </template>
-      </div>
-    </div>
-  </section>
 
   <!-- Footer -->
   <footer id="infos" class="border-t border-[#1f1b16]/10 bg-[#f7f4ee] py-8 text-sm text-[#7b7266]">
     <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-6 sm:flex-row lg:px-8">
       <p class="font-medium text-[#1f1b16]">Gestion Syndic · Résidence Al-Manar, Tanger</p>
-      <p>Maquette Sprint 0</p>
+      <p>Maquette Accueil · Sprint 0</p>
     </div>
   </footer>
 
-  <!-- Receipt / Detail Modal -->
-  <div x-show="activeItem" x-transition.opacity @keydown.escape.window="activeItem = null"
-    role="dialog" aria-modal="true" aria-labelledby="modal-title"
+  <!-- Unified /login Preview Modal (Role Selector: Syndic | Résident) -->
+  <div x-show="loginOpen" x-transition.opacity @keydown.escape.window="loginOpen = false"
+    role="dialog" aria-modal="true" aria-labelledby="login-title"
     class="fixed inset-0 z-50 flex items-center justify-center bg-[#1f1b16]/50 p-4" style="display: none;">
-    <div @click.outside="activeItem = null" class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#1f1b16]/15 bg-[#fdfbf7] p-6 shadow-[0_8px_24px_rgba(31,27,22,0.12)]">
+    <div @click.outside="loginOpen = false" class="w-full max-w-md rounded-2xl border border-[#1f1b16]/15 bg-[#fdfbf7] p-6 shadow-[0_8px_24px_rgba(31,27,22,0.12)]">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <p class="font-mono-num text-xs text-[#7b7266]" x-text="activeItem?.ref"></p>
-          <h3 id="modal-title" class="mt-1 text-lg font-medium text-[#1f1b16]" x-text="'Appartement ' + activeItem?.number"></h3>
+          <p class="font-mono-num text-xs text-[#7b7266]">/login</p>
+          <h3 id="login-title" class="mt-1 text-lg font-medium text-[#1f1b16]">Connexion à votre espace</h3>
         </div>
-        <button type="button" @click="activeItem = null" aria-label="Fermer"
+        <button type="button" @click="loginOpen = false" aria-label="Fermer"
           class="ease-ui inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#5e554a] transition-colors hover:bg-[#efe9df] hover:text-[#1f1b16]">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>
@@ -283,121 +225,51 @@
         </button>
       </div>
 
-      <!-- Rendered Paper Receipt -->
-      <div class="mt-5 rounded-xl border border-[#1f1b16]/15 bg-white p-5">
-        <div class="flex items-center justify-between border-b border-dashed border-[#1f1b16]/20 pb-3">
-          <div>
-            <p class="text-xs font-medium text-[#1f1b16]" x-text="activeItem?.resident"></p>
-            <p class="font-mono-num text-xs text-[#7b7266]" x-text="activeItem?.month"></p>
-          </div>
-          <span class="rounded border px-2 py-0.5 font-mono-num text-[11px] font-medium"
-            :class="activeItem?.status === 'Payée' ? 'border-[#166534]/30 bg-[#166534]/10 text-[#166534]' : 'border-[#b45309]/30 bg-[#b45309]/10 text-[#b45309]'"
-            x-text="activeItem?.status === 'Payée' ? 'PAYÉE' : 'EN ATTENTE'">
-          </span>
-        </div>
-
-        <div class="mt-4 space-y-2 text-sm">
-          <div class="flex justify-between text-[#5e554a]">
-            <span>Étage</span>
-            <span class="text-[#1f1b16]" x-text="activeItem?.floor"></span>
-          </div>
-          <div class="flex justify-between text-[#5e554a]">
-            <span>Téléphone</span>
-            <span class="font-mono-num text-[#1f1b16]" x-text="activeItem?.phone"></span>
-          </div>
-          <div class="flex justify-between text-[#5e554a]">
-            <span>Date de paiement</span>
-            <span class="font-mono-num text-[#1f1b16]" x-text="activeItem?.paidAt || 'Non réglée'"></span>
-          </div>
-        </div>
-
-        <div class="mt-4 flex items-baseline justify-between border-t border-dashed border-[#1f1b16]/20 pt-3">
-          <span class="text-sm font-medium text-[#1f1b16]">Cotisation mensuelle</span>
-          <span class="font-mono-num text-lg font-medium text-[#1f1b16]" x-text="activeItem?.amount"></span>
-        </div>
+      <!-- Role Toggle Buttons -->
+      <div class="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-[#efe9df] p-1">
+        <button type="button" @click="role = 'syndic'"
+          :class="role === 'syndic' ? 'bg-[#fdfbf7] text-[#1f1b16] shadow-sm' : 'text-[#5e554a] hover:text-[#1f1b16]'"
+          class="ease-ui h-9 rounded-lg text-sm font-medium transition-colors">
+          Syndic
+        </button>
+        <button type="button" @click="role = 'resident'"
+          :class="role === 'resident' ? 'bg-[#fdfbf7] text-[#1f1b16] shadow-sm' : 'text-[#5e554a] hover:text-[#1f1b16]'"
+          class="ease-ui h-9 rounded-lg text-sm font-medium transition-colors">
+          Résident
+        </button>
       </div>
 
-      <button type="button" @click="activeItem = null"
-        class="ease-ui mt-5 h-10 w-full rounded-lg bg-[#9a3412] text-sm font-medium text-white transition-colors hover:bg-[#7c2d12]">
-        Fermer
-      </button>
+      <form @submit.prevent="submitted = true" class="mt-5 space-y-4">
+        <div>
+          <label for="login-email" class="block text-xs font-medium text-[#5e554a]">Email</label>
+          <input id="login-email" type="email" required placeholder="nom@exemple.ma"
+            class="mt-1.5 h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-white px-3 text-sm text-[#1f1b16] focus:border-[#9a3412] focus:outline-none">
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-medium text-[#5e554a]">Mot de passe</label>
+          <input id="login-password" type="password" required placeholder="••••••••"
+            class="mt-1.5 h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-white px-3 text-sm text-[#1f1b16] focus:border-[#9a3412] focus:outline-none">
+        </div>
+
+        <div x-show="submitted" class="rounded-lg border border-[#166534]/30 bg-[#166534]/10 p-3 text-xs text-[#166534]" style="display: none;">
+          Redirection simulée vers <span class="font-mono-num font-medium" x-text="role === 'syndic' ? '/syndic' : '/resident'"></span>
+        </div>
+
+        <button type="submit"
+          class="ease-ui h-10 w-full rounded-lg bg-[#9a3412] text-sm font-medium text-white transition-colors hover:bg-[#7c2d12]">
+          <span x-text="role === 'syndic' ? 'Se connecter comme Syndic' : 'Se connecter comme Résident'"></span>
+        </button>
+      </form>
     </div>
   </div>
 
   <script>
-    function syndicApp() {
+    function homeApp() {
       return {
         mobileMenu: false,
-        search: '',
-        selectedStatus: 'Toutes',
-        activeItem: null,
-        statuses: ['Toutes', 'Payée', 'En attente'],
-        items: [
-          {
-            id: 1,
-            number: '12',
-            floor: '3e étage',
-            resident: 'Salma Bennani',
-            email: 'salma.bennani@example.ma',
-            phone: '06 61 24 89 10',
-            month: 'Décembre 2026',
-            amount: '600 MAD',
-            status: 'Payée',
-            paidAt: '05/12/2026',
-            ref: 'COT-2026-12-01'
-          },
-          {
-            id: 2,
-            number: '04',
-            floor: '1er étage',
-            resident: 'Youssef El Amrani',
-            email: 'youssef.amrani@example.ma',
-            phone: '06 62 45 19 33',
-            month: 'Décembre 2026',
-            amount: '600 MAD',
-            status: 'Payée',
-            paidAt: '03/12/2026',
-            ref: 'COT-2026-12-02'
-          },
-          {
-            id: 3,
-            number: '07',
-            floor: '2e étage',
-            resident: 'Nadia Chraibi',
-            email: 'nadia.chraibi@example.ma',
-            phone: '06 63 88 12 04',
-            month: 'Décembre 2026',
-            amount: '600 MAD',
-            status: 'En attente',
-            paidAt: '',
-            ref: 'COT-2026-12-03'
-          },
-          {
-            id: 4,
-            number: '18',
-            floor: '4e étage',
-            resident: 'Omar Tazi',
-            email: 'omar.tazi@example.ma',
-            phone: '06 64 51 77 90',
-            month: 'Décembre 2026',
-            amount: '650 MAD',
-            status: 'En attente',
-            paidAt: '',
-            ref: 'COT-2026-12-04'
-          }
-        ],
-        get filteredItems() {
-          return this.items.filter(i => {
-            const matchStatus = this.selectedStatus === 'Toutes' || i.status === this.selectedStatus;
-            const q = this.search.trim().toLowerCase();
-            const matchSearch = !q || i.number.toLowerCase().includes(q) || i.resident.toLowerCase().includes(q);
-            return matchStatus && matchSearch;
-          });
-        },
-        resetFilters() {
-          this.search = '';
-          this.selectedStatus = 'Toutes';
-        }
+        loginOpen: false,
+        role: 'syndic',
+        submitted: false
       }
     }
   </script>
