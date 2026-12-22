@@ -137,7 +137,7 @@ Encadrant : ES-Sarraj Fouad
 
 ## Scrum
 
-![Méthode Scrum](../Rapport/Méthodologie%20Scrum/scrum.jpeg)
+![Méthode Scrum](images/scrum.jpeg)
 
 ---
 
@@ -145,7 +145,7 @@ Encadrant : ES-Sarraj Fouad
 
 ## Processus 2TUP
 
-![Processus 2TUP](../Rapport/Processus%202TUP/Cycle%20en%20Y.jpeg)
+![Processus 2TUP](images/Cycle_en_Y.jpeg)
 
 ---
 
@@ -153,7 +153,7 @@ Encadrant : ES-Sarraj Fouad
 
 ## Design Thinking
 
-![Design Thinking](../Rapport/Design%20Thinking/design_thinking.jpg)
+![Design Thinking](images/design_thinking.jpeg)
 
 ---
 
@@ -218,7 +218,7 @@ Encadrant : ES-Sarraj Fouad
 
 ## Architecture
 
-![diagram architecture](images/architecture.png)
+![diagram architecture](images/architecture.jpeg)
 
 ---
 
@@ -234,7 +234,7 @@ Encadrant : ES-Sarraj Fouad
 
 ## Diagramme de classes (6 tables)
 
-![Diagramme de classes](images/diagramme-classes.png)
+![Diagramme de classes](images/diagramme-classes.jpeg)
 
 ---
 
