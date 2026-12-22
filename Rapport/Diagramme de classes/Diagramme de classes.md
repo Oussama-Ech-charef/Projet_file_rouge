@@ -1,40 +1,34 @@
-Voici les **7 tables** et leurs relations :
+Voici les **6 tables** et leurs relations :
 
 ```mermaid
 erDiagram
-    RESIDENTS |o--o{ APPARTEMENTS : "occupe (1..n / 0..1)"
-    RESIDENTS ||--o{ COTISATIONS : "paie (0..n)"
+    USERS |o--o{ APPARTEMENTS : "occupe (1..n / 0..1)"
+    USERS ||--o{ COTISATIONS : "paie (0..n)"
     APPARTEMENTS ||--o{ COTISATIONS : "génère (0..n)"
-    SYNDICS ||--o{ DEPENSES : "enregistre (0..n)"
-    SYNDICS ||--o{ ANNONCES : "publie (0..n)"
+    USERS ||--o{ DEPENSES : "enregistre (0..n)"
+    USERS ||--o{ ANNONCES : "publie (0..n)"
     APPARTEMENTS |o--o{ RECLAMATIONS : "concerne (0..1 / 0..n)"
-    RESIDENTS ||--o{ RECLAMATIONS : "soumet (0..n)"
+    USERS ||--o{ RECLAMATIONS : "soumet (0..n)"
 
-    SYNDICS {
+    USERS {
         bigint id PK
         string name
         string email
         string password
         string phone
-    }
-    RESIDENTS {
-        bigint id PK
-        string name
-        string email
-        string password
-        string phone
+        string role
     }
     APPARTEMENTS {
         bigint id PK
         string number
         int floor
         decimal monthly_fee
-        bigint resident_id FK
+        bigint user_id FK
     }
     COTISATIONS {
         bigint id PK
         bigint appartement_id FK
-        bigint resident_id FK
+        bigint user_id FK
         string month
         decimal amount
         string status
@@ -42,7 +36,7 @@ erDiagram
     }
     DEPENSES {
         bigint id PK
-        bigint syndic_id FK
+        bigint user_id FK
         string title
         string category
         decimal amount
@@ -52,7 +46,7 @@ erDiagram
     RECLAMATIONS {
         bigint id PK
         bigint appartement_id FK
-        bigint resident_id FK
+        bigint user_id FK
         string title
         text description
         string photo
@@ -60,7 +54,7 @@ erDiagram
     }
     ANNONCES {
         bigint id PK
-        bigint syndic_id FK
+        bigint user_id FK
         string title
         text content
         string image
@@ -68,10 +62,9 @@ erDiagram
     }
 ```
 
-1. **`syndics`** : `id`, `name`, `email` *(unique)*, `password`, `phone`
-2. **`residents`** : `id`, `name`, `email` *(unique)*, `password`, `phone`
-3. **`appartements`** : `id`, `number` *(unique)*, `floor`, `monthly_fee`, `resident_id` *(nullable)*
-4. **`cotisations`** : `id`, `appartement_id`, `resident_id`, `month` *(YYYY-MM)*, `amount` *(MAD)*, `status` *(`pending`/`paid`)*, `paid_at`
-5. **`depenses`** : `id`, `syndic_id`, `title`, `category`, `amount` *(MAD)*, `date`, `receipt_image` *(nullable)*
-6. **`reclamations`** : `id`, `appartement_id` *(nullable)*, `resident_id`, `title`, `description`, `photo` *(nullable)*, `status` *(`open`/`in_progress`/`resolved`)*
-7. **`annonces`** : `id`, `syndic_id`, `title`, `content`, `image` *(nullable)*, `published_at`
+1. **`users`** : `id`, `name`, `email` *(unique)*, `password`, `phone`, `role` *(`syndic`/`resident`)*
+2. **`appartements`** : `id`, `number` *(unique)*, `floor`, `monthly_fee`, `user_id` *(nullable)*
+3. **`cotisations`** : `id`, `appartement_id`, `user_id`, `month` *(YYYY-MM)*, `amount` *(MAD)*, `status` *(`pending`/`paid`)*, `paid_at`
+4. **`depenses`** : `id`, `user_id`, `title`, `category`, `amount` *(MAD)*, `date`, `receipt_image` *(nullable)*
+5. **`reclamations`** : `id`, `appartement_id` *(nullable)*, `user_id`, `title`, `description`, `photo` *(nullable)*, `status` *(`open`/`in_progress`/`resolved`)*
+6. **`annonces`** : `id`, `user_id`, `title`, `content`, `image` *(nullable)*, `published_at`

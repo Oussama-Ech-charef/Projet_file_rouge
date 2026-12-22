@@ -161,7 +161,7 @@
   <main id="espaces" class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
     <div class="max-w-2xl">
       <h2 class="text-2xl font-medium tracking-tight text-[#1f1b16]">Un espace adapté à chaque rôle</h2>
-      <p class="mt-1 text-sm text-[#5e554a]">Connectez-vous sur une seule page en choisissant votre profil : Syndic ou Résident</p>
+      <p class="mt-1 text-sm text-[#5e554a]">Une seule page de connexion vous redirige automatiquement selon votre rôle : Syndic ou Résident</p>
     </div>
 
     <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -175,9 +175,9 @@
             <li>Valider les paiements en MAD et réinitialiser un mot de passe</li>
           </ul>
         </div>
-        <button type="button" @click="role = 'syndic'; loginOpen = true"
+        <button type="button" @click="loginOpen = true"
           class="ease-ui mt-6 h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
-          Accéder en tant que Syndic
+          Se connecter
         </button>
       </article>
 
@@ -191,9 +191,9 @@
             <li>Imprimer sa quittance et modifier son mot de passe</li>
           </ul>
         </div>
-        <button type="button" @click="role = 'resident'; loginOpen = true"
+        <button type="button" @click="loginOpen = true"
           class="ease-ui mt-6 h-10 w-full rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] text-sm font-medium text-[#1f1b16] transition-colors hover:bg-[#efe9df]">
-          Accéder en tant que Résident
+          Se connecter
         </button>
       </article>
     </div>
@@ -225,20 +225,6 @@
         </button>
       </div>
 
-      <!-- Role Toggle Buttons -->
-      <div class="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-[#efe9df] p-1">
-        <button type="button" @click="role = 'syndic'"
-          :class="role === 'syndic' ? 'bg-[#fdfbf7] text-[#1f1b16] shadow-sm' : 'text-[#5e554a] hover:text-[#1f1b16]'"
-          class="ease-ui h-9 rounded-lg text-sm font-medium transition-colors">
-          Syndic
-        </button>
-        <button type="button" @click="role = 'resident'"
-          :class="role === 'resident' ? 'bg-[#fdfbf7] text-[#1f1b16] shadow-sm' : 'text-[#5e554a] hover:text-[#1f1b16]'"
-          class="ease-ui h-9 rounded-lg text-sm font-medium transition-colors">
-          Résident
-        </button>
-      </div>
-
       <form @submit.prevent="submitted = true" class="mt-5 space-y-4">
         <div>
           <label for="login-email" class="block text-xs font-medium text-[#5e554a]">Email</label>
@@ -252,12 +238,12 @@
         </div>
 
         <div x-show="submitted" class="rounded-lg border border-[#166534]/30 bg-[#166534]/10 p-3 text-xs text-[#166534]" style="display: none;">
-          Redirection simulée vers <span class="font-mono-num font-medium" x-text="role === 'syndic' ? '/syndic' : '/resident'"></span>
+          Redirection automatique selon votre rôle (<span class="font-mono-num font-medium">/syndic</span> ou <span class="font-mono-num font-medium">/resident</span>)
         </div>
 
         <button type="submit"
           class="ease-ui h-10 w-full rounded-lg bg-[#9a3412] text-sm font-medium text-white transition-colors hover:bg-[#7c2d12]">
-          <span x-text="role === 'syndic' ? 'Se connecter comme Syndic' : 'Se connecter comme Résident'"></span>
+          Se connecter
         </button>
       </form>
     </div>

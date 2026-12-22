@@ -9,64 +9,58 @@ Ce document présente l'architecture logicielle du projet **Gestion Syndic** (ap
 ```mermaid
 flowchart TD
     U[Utilisateur] --> H["/ (Home publique)"]
-    U --> L["/login (Choix : Syndic / Résident)"]
-    L -->|Guard syndic| GS["/syndic/*"]
-    L -->|Guard resident| GR["/resident/*"]
+    U --> L["/login (Email + Mot de passe)"]
+    L -->|role = syndic| GS["/syndic/*"]
+    L -->|role = resident| GR["/resident/*"]
     GS --> C[Controllers & FormRequest]
     GR --> C
     C --> S[Services métier]
     S --> M[Models Eloquent]
-    M --> DB[(MySQL 8.0 : 7 tables)]
+    M --> DB[(MySQL 8.0 : 6 tables)]
 ```
 
 - **Routes (`routes/web.php`) :**
   - `/` : page d'accueil publique (`Home`) avec statistiques agrégées (sans données personnelles).
-  - `/login` : page de connexion unifiée avec choix du rôle (**Syndic** ou **Résident**).
-  - `/syndic/*` : espace d'administration protégé par le guard `syndic`.
-  - `/resident/*` : espace de consultation protégé par le guard `resident`.
+  - `/login` : page de connexion unifiée (email + mot de passe) avec redirection automatique selon `users.role` (`syndic` ou `resident`).
+  - `/syndic/*` : espace d'administration protégé par le middleware de rôle `syndic`.
+  - `/resident/*` : espace de consultation protégé par le middleware de rôle `resident`.
 - **Contrôleurs (`app/Http/Controllers/`) :** gèrent les requêtes HTTP, la validation (`FormRequest`) et le retour des vues Blade.
 - **Services (`app/Services/`) :** isolent la logique métier (génération mensuelle des cotisations, calcul des totaux, règles d'unicité, upload des justificatifs).
-- **Modèles (`app/Models/`) :** Eloquent ORM sur les 7 tables (`Syndic`, `Resident`, `Appartement`, `Cotisation`, `Depense`, `Reclamation`, `Annonce`).
+- **Modèles (`app/Models/`) :** Eloquent ORM sur les 6 tables (`User`, `Appartement`, `Cotisation`, `Depense`, `Reclamation`, `Annonce`).
 
 ---
 
-## 2. Modèle de données (7 tables)
+## 2. Modèle de données (6 tables)
 
 ```mermaid
 erDiagram
-    RESIDENTS |o--o{ APPARTEMENTS : "occupe (1..n / 0..1)"
-    RESIDENTS ||--o{ COTISATIONS : "paie (0..n)"
+    USERS |o--o{ APPARTEMENTS : "occupe (1..n / 0..1)"
+    USERS ||--o{ COTISATIONS : "paie (0..n)"
     APPARTEMENTS ||--o{ COTISATIONS : "génère (0..n)"
-    SYNDICS ||--o{ DEPENSES : "enregistre (0..n)"
-    SYNDICS ||--o{ ANNONCES : "publie (0..n)"
+    USERS ||--o{ DEPENSES : "enregistre (0..n)"
+    USERS ||--o{ ANNONCES : "publie (0..n)"
     APPARTEMENTS |o--o{ RECLAMATIONS : "concerne (0..1 / 0..n)"
-    RESIDENTS ||--o{ RECLAMATIONS : "soumet (0..n)"
+    USERS ||--o{ RECLAMATIONS : "soumet (0..n)"
 
-    SYNDICS {
+    USERS {
         bigint id PK
         string name
         string email
         string password
         string phone
-    }
-    RESIDENTS {
-        bigint id PK
-        string name
-        string email
-        string password
-        string phone
+        string role
     }
     APPARTEMENTS {
         bigint id PK
         string number
         int floor
         decimal monthly_fee
-        bigint resident_id FK
+        bigint user_id FK
     }
     COTISATIONS {
         bigint id PK
         bigint appartement_id FK
-        bigint resident_id FK
+        bigint user_id FK
         string month
         decimal amount
         string status
@@ -74,7 +68,7 @@ erDiagram
     }
     DEPENSES {
         bigint id PK
-        bigint syndic_id FK
+        bigint user_id FK
         string title
         string category
         decimal amount
@@ -84,7 +78,7 @@ erDiagram
     RECLAMATIONS {
         bigint id PK
         bigint appartement_id FK
-        bigint resident_id FK
+        bigint user_id FK
         string title
         text description
         string photo
@@ -92,7 +86,7 @@ erDiagram
     }
     ANNONCES {
         bigint id PK
-        bigint syndic_id FK
+        bigint user_id FK
         string title
         text content
         string image
@@ -100,16 +94,15 @@ erDiagram
     }
 ```
 
-1. **`syndics`** : `id`, `name`, `email` *(unique)*, `password`, `phone`
-2. **`residents`** : `id`, `name`, `email` *(unique)*, `password`, `phone`
-3. **`appartements`** : `id`, `number` *(unique)*, `floor`, `monthly_fee`, `resident_id` *(nullable)*
-4. **`cotisations`** : `id`, `appartement_id`, `resident_id`, `month` *(YYYY-MM, unique avec `appartement_id`)*, `amount` *(MAD)*, `status` *(`pending` / `paid`)*, `paid_at`
-5. **`depenses`** : `id`, `syndic_id`, `title`, `category`, `amount` *(MAD)*, `date`, `receipt_image` *(nullable)*
-6. **`reclamations`** : `id`, `appartement_id` *(nullable)*, `resident_id`, `title`, `description`, `photo` *(nullable)*, `status` *(`open` / `in_progress` / `resolved`)*
-7. **`annonces`** : `id`, `syndic_id`, `title`, `content`, `image` *(nullable)*, `published_at`
+1. **`users`** : `id`, `name`, `email` *(unique)*, `password`, `phone`, `role` *(`syndic` / `resident`)*
+2. **`appartements`** : `id`, `number` *(unique)*, `floor`, `monthly_fee`, `user_id` *(nullable)*
+3. **`cotisations`** : `id`, `appartement_id`, `user_id`, `month` *(YYYY-MM, unique avec `appartement_id`)*, `amount` *(MAD)*, `status` *(`pending` / `paid`)*, `paid_at`
+4. **`depenses`** : `id`, `user_id`, `title`, `category`, `amount` *(MAD)*, `date`, `receipt_image` *(nullable)*
+5. **`reclamations`** : `id`, `appartement_id` *(nullable)*, `user_id`, `title`, `description`, `photo` *(nullable)*, `status` *(`open` / `in_progress` / `resolved`)*
+6. **`annonces`** : `id`, `user_id`, `title`, `content`, `image` *(nullable)*, `published_at`
 
 ---
 
 ## 3. Sécurité & Évolution
-- **Authentification :** Multi-Auth Laravel avec deux guards (`syndic` et `resident`) et séparation stricte des accès.
+- **Authentification :** Laravel Auth standard sur la table `users` avec redirection automatique par rôle (`syndic` / `resident`).
 - **Évolution Mobile :** exposition d'une API REST sécurisée par **Laravel Sanctum** pour le client mobile **Kotlin**.

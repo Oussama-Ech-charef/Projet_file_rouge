@@ -66,7 +66,7 @@ L'application **Gestion Syndic** gère **un seul immeuble** avec **deux rôles**
 
 ### Fonctionnalités principales
 - **Page d'accueil (`/`) :** informations générales de l'immeuble, sans données personnelles des résidents.
-- **Connexion (`/login`) :** une seule page avec choix du rôle (**Syndic** ou **Résident**).
+- **Connexion (`/login`) :** une seule page (email + mot de passe) avec redirection automatique selon le rôle (`syndic` ou `resident`).
 - **Espace Syndic (`/syndic`) :**
   - Gérer les résidents et les appartements (`number`, `floor`, `monthly_fee`).
   - Générer les cotisations du mois (`YYYY-MM`) et valider les paiements en **MAD**.
@@ -190,9 +190,9 @@ La **branche technique** présente les outils et l'architecture choisis pour con
 Le projet utilise une stack moderne :
 
 - **Backend :** PHP 8.5, Laravel 13 (`MVC + Services`).
-- **Base de données :** MySQL 8.0 (7 tables).
+- **Base de données :** MySQL 8.0 (6 tables).
 - **Frontend :** Blade, Tailwind CSS v4, Preline UI, Alpine.js.
-- **Sécurité :** Laravel Auth (Multi-Auth `syndic` / `resident`) et Sanctum pour le futur client mobile **Kotlin**.
+- **Sécurité :** Laravel Auth (table `users` avec rôles `syndic` / `resident`) et Sanctum pour le futur client mobile **Kotlin**.
 - **Tests :** PHPUnit (`php artisan test`).
 
 ### Architecture logicielle
@@ -202,66 +202,60 @@ L'application suit l'architecture **MVC + Services** :
 ```mermaid
 flowchart TD
     U[Utilisateur] --> H["/ (Home publique)"]
-    U --> L["/login (Syndic / Résident)"]
-    L -->|Guard syndic| GS["/syndic/*"]
-    L -->|Guard resident| GR["/resident/*"]
+    U --> L["/login (Email + Mot de passe)"]
+    L -->|role = syndic| GS["/syndic/*"]
+    L -->|role = resident| GR["/resident/*"]
     GS --> C[Controllers & FormRequest]
     GR --> C
     C --> S[Services métier]
     S --> M[Models Eloquent]
-    M --> DB[(MySQL 8.0 : 7 tables)]
+    M --> DB[(MySQL 8.0 : 6 tables)]
 ```
 
 ### Prototype (fonctionnalités, classes)
 
 En **Sprint 0**, nous avons préparé le socle du projet :
 - Installation de **Laravel 13** dans `src/`.
-- Définition des **7 modèles** : `Syndic`, `Resident`, `Appartement`, `Cotisation`, `Depense`, `Reclamation`, `Annonce`.
+- Définition des **6 modèles** : `User`, `Appartement`, `Cotisation`, `Depense`, `Reclamation`, `Annonce`.
 - Validation de l'environnement avec la route `/hello` et `HelloWorldTest.php`.
 
 ## Conception
 
-La phase de **conception** définit la base de données (7 tables) et les interfaces de l'application avant le développement.
+La phase de **conception** définit la base de données (6 tables) et les interfaces de l'application avant le développement.
 
 ### Diagramme de classes
 
-Voici les **7 tables** et leurs relations :
+Voici les **6 tables** et leurs relations :
 
 ```mermaid
 erDiagram
-    RESIDENTS |o--o{ APPARTEMENTS : "occupe (1..n / 0..1)"
-    RESIDENTS ||--o{ COTISATIONS : "paie (0..n)"
+    USERS |o--o{ APPARTEMENTS : "occupe (1..n / 0..1)"
+    USERS ||--o{ COTISATIONS : "paie (0..n)"
     APPARTEMENTS ||--o{ COTISATIONS : "génère (0..n)"
-    SYNDICS ||--o{ DEPENSES : "enregistre (0..n)"
-    SYNDICS ||--o{ ANNONCES : "publie (0..n)"
+    USERS ||--o{ DEPENSES : "enregistre (0..n)"
+    USERS ||--o{ ANNONCES : "publie (0..n)"
     APPARTEMENTS |o--o{ RECLAMATIONS : "concerne (0..1 / 0..n)"
-    RESIDENTS ||--o{ RECLAMATIONS : "soumet (0..n)"
+    USERS ||--o{ RECLAMATIONS : "soumet (0..n)"
 
-    SYNDICS {
+    USERS {
         bigint id PK
         string name
         string email
         string password
         string phone
-    }
-    RESIDENTS {
-        bigint id PK
-        string name
-        string email
-        string password
-        string phone
+        string role
     }
     APPARTEMENTS {
         bigint id PK
         string number
         int floor
         decimal monthly_fee
-        bigint resident_id FK
+        bigint user_id FK
     }
     COTISATIONS {
         bigint id PK
         bigint appartement_id FK
-        bigint resident_id FK
+        bigint user_id FK
         string month
         decimal amount
         string status
@@ -269,7 +263,7 @@ erDiagram
     }
     DEPENSES {
         bigint id PK
-        bigint syndic_id FK
+        bigint user_id FK
         string title
         string category
         decimal amount
@@ -279,7 +273,7 @@ erDiagram
     RECLAMATIONS {
         bigint id PK
         bigint appartement_id FK
-        bigint resident_id FK
+        bigint user_id FK
         string title
         text description
         string photo
@@ -287,7 +281,7 @@ erDiagram
     }
     ANNONCES {
         bigint id PK
-        bigint syndic_id FK
+        bigint user_id FK
         string title
         text content
         string image
@@ -295,13 +289,12 @@ erDiagram
     }
 ```
 
-1. **`syndics`** : `id`, `name`, `email` *(unique)*, `password`, `phone`
-2. **`residents`** : `id`, `name`, `email` *(unique)*, `password`, `phone`
-3. **`appartements`** : `id`, `number` *(unique)*, `floor`, `monthly_fee`, `resident_id` *(nullable)*
-4. **`cotisations`** : `id`, `appartement_id`, `resident_id`, `month` *(YYYY-MM)*, `amount` *(MAD)*, `status` *(`pending`/`paid`)*, `paid_at`
-5. **`depenses`** : `id`, `syndic_id`, `title`, `category`, `amount` *(MAD)*, `date`, `receipt_image` *(nullable)*
-6. **`reclamations`** : `id`, `appartement_id` *(nullable)*, `resident_id`, `title`, `description`, `photo` *(nullable)*, `status` *(`open`/`in_progress`/`resolved`)*
-7. **`annonces`** : `id`, `syndic_id`, `title`, `content`, `image` *(nullable)*, `published_at`
+1. **`users`** : `id`, `name`, `email` *(unique)*, `password`, `phone`, `role` *(`syndic`/`resident`)*
+2. **`appartements`** : `id`, `number` *(unique)*, `floor`, `monthly_fee`, `user_id` *(nullable)*
+3. **`cotisations`** : `id`, `appartement_id`, `user_id`, `month` *(YYYY-MM)*, `amount` *(MAD)*, `status` *(`pending`/`paid`)*, `paid_at`
+4. **`depenses`** : `id`, `user_id`, `title`, `category`, `amount` *(MAD)*, `date`, `receipt_image` *(nullable)*
+5. **`reclamations`** : `id`, `appartement_id` *(nullable)*, `user_id`, `title`, `description`, `photo` *(nullable)*, `status` *(`open`/`in_progress`/`resolved`)*
+6. **`annonces`** : `id`, `user_id`, `title`, `content`, `image` *(nullable)*, `published_at`
 
 ### Maquettes
 
@@ -310,19 +303,19 @@ La maquette d'accueil est réalisée avec **Tailwind CSS** et **Alpine.js** dans
 Elle respecte l'**UI Kit** du projet :
 - Couleurs chaudes et lisibles (`#f7f4ee`, `#fdfbf7`, `#1f1b16`, `#9a3412`).
 - Statistiques publiques globales de l'immeuble (sans données personnelles).
-- Modale de connexion `/login` avec choix du rôle (**Syndic** ou **Résident**).
+- Modale de connexion `/login` unifiée avec redirection automatique selon le rôle (**Syndic** ou **Résident**).
 
 ## Réalisation
 
 En **Sprint 0**, la réalisation concerne la préparation du dépôt Git, la documentation complète, la maquette HTML et l'installation de **Laravel 13**.
 
-Le développement des fonctionnalités métier des 7 tables commence en **Sprint 1**.
+Le développement des fonctionnalités métier des 6 tables commence en **Sprint 1**.
 
 ### Interfaces
 
 Les interfaces prévues pour l'application sont :
 - **`/` (Accueil) :** page publique avec résumé de l'immeuble et bouton de connexion.
-- **`/login` :** choix du rôle (**Syndic** ou **Résident**) et formulaire de connexion.
+- **`/login` :** formulaire unique (email + mot de passe) avec redirection automatique par rôle.
 - **`/syndic/*` :** tableau de bord, résidents, appartements, cotisations, dépenses, réclamations et annonces.
 - **`/resident/*` :** tableau de bord, historique des cotisations, dépenses, réclamations et annonces.
 
@@ -330,6 +323,6 @@ Les interfaces prévues pour l'application sont :
 
 Le **Sprint 0** du projet **Gestion Syndic** est terminé avec succès.
 
-Nous avons maintenant une vision claire, une architecture solide à **7 tables**, une maquette validée et un backlog prêt pour le **Sprint 1**.
+Nous avons maintenant une vision claire, une architecture solide à **6 tables**, une maquette validée et un backlog prêt pour le **Sprint 1**.
 
 Cette base permet de construire une application web utile avec **Laravel 13**, puis d'ajouter l'application mobile **Kotlin** avec **Sanctum**.

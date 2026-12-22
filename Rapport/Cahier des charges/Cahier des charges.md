@@ -2,7 +2,7 @@ L'application **Gestion Syndic** gère **un seul immeuble** avec **deux rôles**
 
 ### Fonctionnalités principales
 - **Page d'accueil (`/`) :** informations générales de l'immeuble, sans données personnelles des résidents.
-- **Connexion (`/login`) :** une seule page avec choix du rôle (**Syndic** ou **Résident**).
+- **Connexion (`/login`) :** une seule page (email + mot de passe) avec redirection automatique selon le rôle (`syndic` ou `resident`).
 - **Espace Syndic (`/syndic`) :**
   - Gérer les résidents et les appartements (`number`, `floor`, `monthly_fee`).
   - Générer les cotisations du mois (`YYYY-MM`) et valider les paiements en **MAD**.

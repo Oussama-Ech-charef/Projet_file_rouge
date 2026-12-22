@@ -14,9 +14,9 @@ Application web responsive pour la **gestion d'un immeuble (Gestion Syndic)**. E
 
 ## 3. Outils et architecture
 - **Backend** : PHP 8.5, Laravel 13 (architecture MVC + Contrôleurs & Services).
-- **Base de données** : MySQL 8.0 (`syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`, `annonces`).
+- **Base de données** : MySQL 8.0 (`users`, `appartements`, `cotisations`, `depenses`, `reclamations`, `annonces`).
 - **Frontend** : Blade, Tailwind CSS v4, Preline UI, Alpine.js.
-- **Sécurité & API** : Laravel Auth (Multi-Auth `syndic` / `resident`), Sanctum.
+- **Sécurité & API** : Laravel Auth (rôles `syndic` / `resident`), Sanctum.
 - **Tests** : PHPUnit (`php artisan test`).
 - **Versioning** : Git & GitHub CLI (`gh`).
 

@@ -2,7 +2,7 @@
 
 **Projet :** Gestion Syndic — Gestion de Copropriété · Solicode Tanger  
 **Product Owner :** Groupe 1  
-**Statut :** Backlog cible (7 tables : `syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`, `annonces`)
+**Statut :** Backlog cible (6 tables : `users`, `appartements`, `cotisations`, `depenses`, `reclamations`, `annonces`)
 
 ## 1. Epics
 
@@ -17,8 +17,8 @@
 
 | Ordre | ID | Epic | User Story | SP | MoSCoW |
 |---:|---|---|---|---:|---|
-| 1 | US-01 | E1 — Authentification, Résidents & Appartements | En tant que **syndic** ou **résident**, je veux me connecter via `/login` en choisissant mon rôle (**Syndic** / **Résident**) afin d'accéder à mon espace. | 5 | Must Have |
-| 2 | US-02 | E1 — Authentification, Résidents & Appartements | En tant que **syndic**, je veux gérer les résidents et les appartements (`number`, `floor`, `monthly_fee`, `resident_id`) afin de structurer l'immeuble. | 5 | Must Have |
+| 1 | US-01 | E1 — Authentification, Résidents & Appartements | En tant que **syndic** ou **résident**, je veux me connecter via `/login` et être redirigé automatiquement selon mon rôle (`users.role`) afin d'accéder à mon espace. | 5 | Must Have |
+| 2 | US-02 | E1 — Authentification, Résidents & Appartements | En tant que **syndic**, je veux gérer les résidents (`users`) et les appartements (`number`, `floor`, `monthly_fee`, `user_id`) afin de structurer l'immeuble. | 5 | Must Have |
 | 3 | US-03 | E2 — Gestion des Cotisations | En tant que **syndic**, je veux générer les cotisations du mois (`YYYY-MM`) et marquer celles qui sont payées (`paid_at`) afin de suivre les encaissements. | 5 | Must Have |
 | 4 | US-04 | E2 — Gestion des Cotisations | En tant que **résident**, je veux consulter l'historique de mes cotisations et imprimer ma quittance afin de vérifier mes paiements. | 3 | Must Have |
 | 5 | US-05 | E3 — Transparence des Dépenses | En tant que **syndic**, je veux ajouter une dépense (`title`, `category`, `amount`, `date`) avec la photo de la facture (`receipt_image`) afin de justifier les charges. | 5 | Must Have |
@@ -28,11 +28,10 @@
 | 9 | US-09 | E3 — Transparence des Dépenses | En tant que **syndic** ou **résident**, je veux voir le solde de l'immeuble (total cotisations payées − total dépenses) afin d'évaluer la situation financière. | 3 | Should Have |
 | 10 | US-10 | E4 — Réclamations & API | En tant qu'**application mobile Kotlin**, je veux accéder aux données via une API protégée par Sanctum afin de connecter le client mobile. | 5 | Could Have |
 
-## 3. Modèle de données (7 tables)
-1. **`syndics`** : `id`, `name`, `email`, `password`, `phone`
-2. **`residents`** : `id`, `name`, `email`, `password`, `phone`
-3. **`appartements`** : `id`, `number`, `floor`, `monthly_fee`, `resident_id`
-4. **`cotisations`** : `id`, `appartement_id`, `resident_id`, `month`, `amount`, `status`, `paid_at`
-5. **`depenses`** : `id`, `syndic_id`, `title`, `category`, `amount`, `date`, `receipt_image`
-6. **`reclamations`** : `id`, `appartement_id`, `resident_id`, `title`, `description`, `photo`, `status`
-7. **`annonces`** : `id`, `syndic_id`, `title`, `content`, `image`, `published_at`
+## 3. Modèle de données (6 tables)
+1. **`users`** : `id`, `name`, `email`, `password`, `phone`, `role` *(`syndic` / `resident`)*
+2. **`appartements`** : `id`, `number`, `floor`, `monthly_fee`, `user_id`
+3. **`cotisations`** : `id`, `appartement_id`, `user_id`, `month`, `amount`, `status`, `paid_at`
+4. **`depenses`** : `id`, `user_id`, `title`, `category`, `amount`, `date`, `receipt_image`
+5. **`reclamations`** : `id`, `appartement_id`, `user_id`, `title`, `description`, `photo`, `status`
+6. **`annonces`** : `id`, `user_id`, `title`, `content`, `image`, `published_at`

@@ -236,6 +236,63 @@ erDiagram
     SYNDICS ||--o{ ANNONCES : "publie (0..n)"
     APPARTEMENTS |o--o{ RECLAMATIONS : "concerne (0..1 / 0..n)"
     RESIDENTS ||--o{ RECLAMATIONS : "soumet (0..n)"
+
+    SYNDICS {
+        bigint id PK
+        string name
+        string email
+        string password
+        string phone
+    }
+    RESIDENTS {
+        bigint id PK
+        string name
+        string email
+        string password
+        string phone
+    }
+    APPARTEMENTS {
+        bigint id PK
+        string number
+        int floor
+        decimal monthly_fee
+        bigint resident_id FK
+    }
+    COTISATIONS {
+        bigint id PK
+        bigint appartement_id FK
+        bigint resident_id FK
+        string month
+        decimal amount
+        string status
+        timestamp paid_at
+    }
+    DEPENSES {
+        bigint id PK
+        bigint syndic_id FK
+        string title
+        string category
+        decimal amount
+        date date
+        string receipt_image
+    }
+    RECLAMATIONS {
+        bigint id PK
+        bigint appartement_id FK
+        bigint resident_id FK
+        string title
+        text description
+        string photo
+        string status
+    }
+    ANNONCES {
+        bigint id PK
+        bigint syndic_id FK
+        string title
+        text content
+        string image
+        timestamp published_at
+    }
 ```
 
 1. **`syndics`** : `id`, `name`, `email` *(unique)*, `password`, `phone`
