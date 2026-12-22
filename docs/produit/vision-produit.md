@@ -23,6 +23,6 @@ Pour les syndics qui souhaitent structurer la gestion de leur immeuble et les r�
 
 ## 4. Objectifs chiffrés (cible MVP)
 - Enregistrer une cotisation, une dépense ou une réclamation en **moins de 1 minute**.
-- Couvrir les **6 entités cœur** (`syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`).
+- Couvrir les **7 entités cœur** (`syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`, `annonces`).
 - Charger les tableaux de suivi en **moins de 3 secondes**.
 - Couvrir les parcours critiques par des **tests PHPUnit** automatisés.

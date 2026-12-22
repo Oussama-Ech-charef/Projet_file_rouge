@@ -2,7 +2,7 @@
 
 **Projet :** Gestion Syndic — Gestion de Copropriété · Solicode Tanger  
 **Product Owner :** Groupe 1  
-**Statut :** Backlog cible (6 tables : `syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`)
+**Statut :** Backlog cible (7 tables : `syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`, `annonces`)
 
 ## 1. Epics
 
@@ -28,10 +28,11 @@
 | 9 | US-09 | E3 — Transparence des Dépenses | En tant que **syndic** ou **résident**, je veux voir le solde de l'immeuble (total cotisations payées − total dépenses) afin d'évaluer la situation financière. | 3 | Should Have |
 | 10 | US-10 | E4 — Réclamations & API | En tant qu'**application mobile Kotlin**, je veux accéder aux données via une API protégée par Sanctum afin de connecter le client mobile. | 5 | Could Have |
 
-## 3. Modèle de données (6 tables)
+## 3. Modèle de données (7 tables)
 1. **`syndics`** : `id`, `name`, `email`, `password`, `phone`
 2. **`residents`** : `id`, `name`, `email`, `password`, `phone`
 3. **`appartements`** : `id`, `number`, `floor`, `monthly_fee`, `resident_id`
 4. **`cotisations`** : `id`, `appartement_id`, `resident_id`, `month`, `amount`, `status`, `paid_at`
 5. **`depenses`** : `id`, `syndic_id`, `title`, `category`, `amount`, `date`, `receipt_image`
 6. **`reclamations`** : `id`, `appartement_id`, `resident_id`, `title`, `description`, `photo`, `status`
+7. **`annonces`** : `id`, `syndic_id`, `title`, `content`, `image`, `published_at`

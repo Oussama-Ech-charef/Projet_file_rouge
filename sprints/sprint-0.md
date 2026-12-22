@@ -6,7 +6,7 @@
 **Durée prévue :** 10 jours ouvrés
 
 ## 1. Objectif du Sprint
-Préparer le socle documentaire, fonctionnel et technique du projet autour des **6 tables** (`syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`) avant le développement des fonctionnalités métier :
+Préparer le socle documentaire, fonctionnel et technique du projet autour des **7 tables** (`syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`, `annonces`) avant le développement des fonctionnalités métier :
 - Initialiser le dépôt Git et structurer la documentation.
 - Analyser les besoins (Empathie, Personas) et concevoir la maquette d'accueil (appartements et cotisations).
 - Concevoir le socle documentaire, l'analyse et la maquette d'accueil (aucun code métier développé en Sprint 0).

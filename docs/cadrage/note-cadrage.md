@@ -17,16 +17,17 @@ Concevoir et livrer une application web responsive permettant au syndic de pilot
 - **Mesurable (M) :** validation via les critères d'acceptation du Product Backlog et tests PHPUnit.
 - **Atteignable (A) :** développement itératif organisé en Sprints Scrum.
 - **Réaliste (R) :** stack Laravel 13, MySQL 8.0, Blade, Tailwind CSS, Preline UI et Alpine.js.
-- **Temporel (T) :** livraison d'un MVP fonctionnel centré sur les 6 entités cœur.
+- **Temporel (T) :** livraison d'un MVP fonctionnel centré sur les 7 entités cœur.
 
 ## 3. Périmètre du Projet
 
-### In-Scope — Fonctionnalités incluses (6 tables)
+### In-Scope — Fonctionnalités incluses (7 tables)
 - Gérer les comptes **syndics** et **résidents** (`name`, `email`, `password`, `phone`).
 - Gérer les **appartements** (`number`, `floor`, `monthly_fee`, `resident_id` nullable).
 - Suivre les **cotisations** mensuelles (`appartement_id`, `resident_id`, `month` `YYYY-MM`, `amount` MAD, `status`, `paid_at`) avec conservation de l'historique par résident.
 - Enregistrer et publier les **dépenses** de l'immeuble (`syndic_id`, `title`, `category`, `amount`, `date`, `receipt_image`).
 - Envoyer et suivre les **réclamations** des résidents (`appartement_id`, `resident_id`, `title`, `description`, `photo`, `status`).
+- Publier des **annonces** (`syndic_id`, `title`, `content`, `image`, `published_at`) visibles par les résidents.
 - Proposer une page d'accueil publique (`/`) sans données personnelles et une page de connexion unifiée (`/login`) avec choix du rôle (**Syndic** / **Résident**).
 
 ### Évolutions planifiées (Hors périmètre initial)
