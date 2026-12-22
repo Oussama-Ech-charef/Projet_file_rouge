@@ -1,0 +1,105 @@
+/* UI Kit Theme — Gestion Syndic (Marp Presentation) */
+:root {
+  --bg-page: #f7f4ee;
+  --bg-card: #fdfbf7;
+  --bg-raised: #efe9df;
+  --text-primary: #1f1b16;
+  --text-secondary: #5e554a;
+  --text-muted: #7b7266;
+  --accent: #9a3412;
+  --border-hairline: rgba(31, 27, 22, 0.09);
+  --success: #166534;
+  --warning: #b45309;
+}
+
+section {
+  font-family: "Instrument Sans", "Aptos", "Segoe UI", sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  padding: 48px 64px;
+}
+
+h1, h2 {
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: 2.4em;
+  color: var(--accent);
+}
+
+h2 {
+  font-size: 1.8em;
+  margin-bottom: 0.7em;
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 0.25em;
+}
+
+ul {
+  font-size: 1.2em;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+strong {
+  color: var(--text-primary);
+}
+
+code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  background: var(--bg-raised);
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+
+section.title-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 32px 48px 40px;
+}
+
+section.title-slide .brand-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  margin: 8px 0 18px;
+}
+
+section.title-slide .brand-row img {
+  max-height: 88px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(31, 27, 22, 0.12));
+}
+
+section.image-only {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+}
+
+section.image-only img {
+  max-width: 96%;
+  max-height: 78%;
+  object-fit: contain;
+}
+
+section.diagram-slide img {
+  display: block;
+  max-width: 90%;
+  max-height: 440px;
+  width: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}

@@ -33,7 +33,7 @@ Concevoir et livrer une application web responsive permettant au syndic de pilot
 ### Évolutions planifiées (Hors périmètre initial)
 - Application mobile **Kotlin** via `Sanctum API` et hébergement public.
 - Paiement en ligne par carte bancaire (CMI / Stripe) et export `PDF` avancé.
-- Gestion multi-résidences (`buildings`) et annonces (`annonces`).
+- Gestion multi-résidences (`buildings`).
 
 ## 4. Parties Prenantes
 - **Product Owner :** valide les priorités et les livrables de chaque Sprint.

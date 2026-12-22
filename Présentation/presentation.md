@@ -5,24 +5,39 @@ size: 16:9
 paginate: true
 style: |
   section {
-    font-family: "Aptos", "Segoe UI", sans-serif;
-    background: #f8fafc;
-    color: #172033;
+    font-family: "Instrument Sans", "Aptos", "Segoe UI", sans-serif;
+    background: #f7f4ee;
+    color: #1f1b16;
     padding: 48px 64px;
   }
   h1, h2 {
-    color: #243b6b;
+    color: #1f1b16;
   }
   h1 {
     font-size: 2.4em;
+    color: #9a3412;
   }
   h2 {
     font-size: 1.8em;
     margin-bottom: 0.7em;
+    border-bottom: 1px solid rgba(31, 27, 22, 0.09);
+    padding-bottom: 0.25em;
   }
   ul {
-    font-size: 1.25em;
+    font-size: 1.2em;
     line-height: 1.65;
+    color: #5e554a;
+  }
+  strong {
+    color: #1f1b16;
+  }
+  code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    background: #efe9df;
+    color: #9a3412;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.9em;
   }
   section.title-slide {
     display: flex;
@@ -75,8 +90,8 @@ style: |
 # Gestion Syndic — Projet Fil Rouge
 
 <div class="brand-row">
-  <img src="ofppt.png" alt="Logo OFPPT" />
-  <img src="solicode.png" alt="Logo SOLICODE" />
+  <img src="images/ofppt.png" alt="Logo OFPPT" />
+  <img src="images/solicode.png" alt="Logo SOLICODE" />
 </div>
 
 Oussama Ech-charef  
@@ -122,7 +137,7 @@ Encadrant : ES-Sarraj Fouad
 
 ## Scrum
 
-![Méthode Scrum](../Rapport/Méthodologie%20Scrum/scrum.png)
+![Méthode Scrum](../Rapport/Méthodologie%20Scrum/scrum.jpeg)
 
 ---
 
@@ -130,7 +145,7 @@ Encadrant : ES-Sarraj Fouad
 
 ## Processus 2TUP
 
-![Processus 2TUP](../Rapport/Processus%202TUP/images.jpg)
+![Processus 2TUP](../Rapport/Processus%202TUP/Cycle%20en%20Y.jpeg)
 
 ---
 
@@ -203,7 +218,7 @@ Encadrant : ES-Sarraj Fouad
 
 ## Architecture
 
-![diagram architecture](image.png)
+![diagram architecture](images/architecture.png)
 
 ---
 
@@ -219,7 +234,7 @@ Encadrant : ES-Sarraj Fouad
 
 ## Diagramme de classes (6 tables)
 
-![Diagramme de classes](diagramme-classes.png)
+![Diagramme de classes](images/diagramme-classes.png)
 
 ---
 
