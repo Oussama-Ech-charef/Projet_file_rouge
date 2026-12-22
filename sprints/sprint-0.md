@@ -9,7 +9,7 @@
 Préparer le socle documentaire, fonctionnel et technique du projet autour des **4 tables initiales** (`syndics`, `residents`, `appartements`, `cotisations`) avant le développement des fonctionnalités métier :
 - Initialiser le dépôt Git et structurer la documentation.
 - Analyser les besoins (Empathie, Personas) et concevoir la maquette d'accueil (appartements et cotisations).
-- Installer Laravel 13, préparer la configuration MySQL (`.env` et `.env.testing`), créer `/hello` et valider avec PHPUnit.
+- Concevoir le socle documentaire, l'analyse et la maquette d'accueil (aucun code métier développé en Sprint 0).
 
 ## 2. Definition of Done (DoD)
 - [x] Dépôt Git initialisé et `README.md` rédigé.

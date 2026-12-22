@@ -17,7 +17,7 @@
 
 | Ordre | ID | Epic | User Story | SP | MoSCoW |
 |---:|---|---|---|---:|---|
-| 1 | US-01 | E1 — Authentification & Comptes | En tant que **syndic** ou **résident**, je veux me connecter à mon espace sécurisé afin d'accéder aux fonctionnalités correspondant à mon rôle. | 5 | Must Have |
+| 1 | US-01 | E1 — Authentification & Comptes | En tant que **syndic** ou **résident**, je veux me connecter via une page `/login` unifiée en choisissant mon rôle (**Syndic** / **Résident**) afin d'accéder à mon espace. | 5 | Must Have |
 | 2 | US-02 | E1 — Authentification & Comptes | En tant que **syndic**, je veux créer et gérer les comptes des résidents (`name`, `email`, `phone`) afin de tenir à jour la liste des habitants. | 3 | Must Have |
 | 3 | US-03 | E2 — Gestion des Appartements | En tant que **syndic**, je veux ajouter, modifier et consulter les appartements (`number`, `floor`, `monthly_fee`) et y associer un résident (`resident_id`) afin de structurer l'immeuble. | 5 | Must Have |
 | 4 | US-04 | E3 — Gestion des Cotisations | En tant que **syndic**, je veux enregistrer les cotisations mensuelles (`month`, `amount`, `status`, `paid_at`) par appartement afin de suivre les encaissements. | 5 | Must Have |
@@ -32,4 +32,4 @@
 1. **`syndics`** : `id`, `name`, `email`, `password`, `phone`
 2. **`residents`** : `id`, `name`, `email`, `password`, `phone`
 3. **`appartements`** : `id`, `number`, `floor`, `monthly_fee`, `resident_id`
-4. **`cotisations`** : `id`, `appartement_id`, `month`, `amount`, `status`, `paid_at`
+4. **`cotisations`** : `id`, `appartement_id`, `resident_id`, `month`, `amount`, `status`, `paid_at`

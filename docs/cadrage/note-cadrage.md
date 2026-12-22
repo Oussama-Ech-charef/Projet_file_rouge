@@ -21,17 +21,16 @@ Concevoir et livrer une application web responsive permettant au syndic de gére
 
 ## 3. Périmètre du Projet
 
-### In-Scope — Fonctionnalités incluses (MVP 4 tables)
+### In-Scope — Fonctionnalités incluses (MVP 1 : 4 tables)
 - Gérer les comptes **syndics** et **résidents** (`name`, `email`, `password`, `phone`).
-- Gérer les **appartements** (`number`, `floor`, `monthly_fee`, `resident_id`).
-- Suivre et mettre à jour les **cotisations** mensuelles par appartement (`month`, `amount`, `status`, `paid_at`).
-- Permettre aux résidents de consulter l'historique et le statut de leurs cotisations.
+- Gérer les **appartements** (`number`, `floor`, `monthly_fee`, `resident_id` nullable).
+- Suivre les **cotisations** mensuelles (`appartement_id`, `resident_id`, `month` `YYYY-MM`, `amount` MAD, `status`, `paid_at`) avec conservation de l'historique par résident.
+- Proposer une page d'accueil publique (`/`) sans données personnelles et une page de connexion unifiée (`/login`) avec choix du rôle (**Syndic** / **Résident**).
+- Permettre au syndic de réinitialiser le mot de passe d'un résident et au résident de le modifier.
 
-### Out-of-Scope — Fonctionnalités exclues du MVP initial
-- Gestion des dépenses avec factures photo et module de réclamations (reportés à une phase ultérieure).
-- Paiement en ligne par carte bancaire (CMI / Stripe).
-- Comptabilité fiscale avancée et application mobile native iOS/Android.
-- Gestion multi-résidences complexe.
+### Évolutions planifiées (MVP 2 & MVP 3 — Hors MVP 1)
+- **MVP 2 :** gestion des dépenses (`depenses` avec `receipt_image`), réclamations (`reclamations`), annonces (`annonces`), solde global, type de résident et mode de paiement.
+- **MVP 3 :** application mobile **Kotlin** via `Sanctum API`, hébergement public, export `PDF` et protection `SoftDeletes` à valider avec le formateur.
 
 ## 4. Parties Prenantes
 - **Product Owner :** valide les priorités et les livrables de chaque Sprint.

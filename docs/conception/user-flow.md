@@ -16,7 +16,7 @@ flowchart TD
     B -- Oui --> C[Afficher Navbar, Synthèse Immeuble et Cotisations]
 
     C --> D{Action depuis la navigation}
-    D -- Connexion --> L[Ouvrir /login]
+    D -- Connexion --> L[Ouvrir /login et choisir Syndic ou Résident]
     D -- Consulter les cotisations --> E[Afficher filtres par statut et recherche appartement]
 
     E --> F{Choix de l'utilisateur}

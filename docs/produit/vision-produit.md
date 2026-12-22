@@ -13,7 +13,7 @@
 | **Résidents** | Connaître clairement le statut de leurs cotisations et leur historique de paiement. | Le manque de suivi structuré crée des malentendus sur les mois payés ou en attente. |
 
 ## 2. Vision Produit (Product Goal)
-Pour les syndics qui souhaitent structurer la gestion de leur immeuble et les résidents qui veulent suivre leurs paiements en toute clarté, **Gestion Syndic** est une plateforme web responsive dédiée au pilotage des appartements, des résidents et des cotisations mensuelles.
+Pour les syndics qui souhaitent structurer la gestion de leur immeuble et les résidents qui veulent suivre leurs paiements en toute clarté, **Gestion Syndic** est une plateforme web responsive (Laravel) appelée à s'étendre vers une application mobile (Kotlin), démarrant par le pilotage des appartements, des résidents et des cotisations mensuelles (`MVP 1`) avant d'intégrer dépenses, réclamations et annonces (`MVP 2`).
 
 ## 3. Piliers du projet (Phase 1)
 - **Référentiel immeuble clair :** fiche complète par appartement (`number`, `floor`, `monthly_fee`) liée à son résident.

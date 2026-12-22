@@ -1,0 +1,28 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+src/.env
+src/.env.backup
+src/.env.production
+
+# Dependencies
+vendor/
+src/vendor/
+node_modules/
+src/node_modules/
+
+# Build & caches
+src/public/build/
+src/public/hot
+src/storage/*.key
+src/storage/logs/*.log
+.phpunit.result.cache
+src/.phpunit.result.cache
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+
+anspiration_rp_pr
