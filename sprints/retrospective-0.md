@@ -20,6 +20,6 @@
 - Garder les documents Markdown concis (moins de 150 lignes) et vérifier tous les liens relatifs.
 
 ## 3. Actions pour le Sprint 1
-- **Action 1 — Finaliser les bases MySQL :** créer les bases de développement et de test, configurer `.env` et `.env.testing`, puis lancer `php artisan migrate` pour les 4 tables.
+- **Action 1 — Finaliser les bases MySQL :** créer les bases de développement et de test, configurer `.env` et `.env.testing`, puis lancer `php artisan migrate` pour les 6 tables.
 - **Action 2 — Tester systématiquement les cas d'erreur :** inclure les cas 404 et doublons de cotisations `(appartement_id, month)` dans les tests Feature PHPUnit.
 - **Action 3 — Vérifier avant chaque revue :** exécuter `php artisan test` avant de marquer une User Story comme terminée.

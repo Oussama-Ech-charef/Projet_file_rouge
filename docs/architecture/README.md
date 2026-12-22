@@ -16,7 +16,7 @@ flowchart TD
     GR --> C
     C --> S[Services métier]
     S --> M[Models Eloquent]
-    M --> DB[(MySQL 8.0 : 6 tables)]
+    M --> DB[(MySQL 8.0 : 7 tables)]
 ```
 
 - **Routes (`routes/web.php`) :**
@@ -26,11 +26,11 @@ flowchart TD
   - `/resident/*` : espace de consultation protégé par le guard `resident`.
 - **Contrôleurs (`app/Http/Controllers/`) :** gèrent les requêtes HTTP, la validation (`FormRequest`) et le retour des vues Blade.
 - **Services (`app/Services/`) :** isolent la logique métier (génération mensuelle des cotisations, calcul des totaux, règles d'unicité, upload des justificatifs).
-- **Modèles (`app/Models/`) :** Eloquent ORM sur les 6 tables (`Syndic`, `Resident`, `Appartement`, `Cotisation`, `Depense`, `Reclamation`).
+- **Modèles (`app/Models/`) :** Eloquent ORM sur les 7 tables (`Syndic`, `Resident`, `Appartement`, `Cotisation`, `Depense`, `Reclamation`, `Annonce`).
 
 ---
 
-## 2. Modèle de données (6 tables)
+## 2. Modèle de données (7 tables)
 
 ```mermaid
 erDiagram
@@ -38,6 +38,7 @@ erDiagram
     RESIDENTS ||--o{ COTISATIONS : "paie (0..n)"
     APPARTEMENTS ||--o{ COTISATIONS : "génère (0..n)"
     SYNDICS ||--o{ DEPENSES : "enregistre (0..n)"
+    SYNDICS ||--o{ ANNONCES : "publie (0..n)"
     APPARTEMENTS |o--o{ RECLAMATIONS : "concerne (0..1 / 0..n)"
     RESIDENTS ||--o{ RECLAMATIONS : "soumet (0..n)"
 
@@ -89,6 +90,14 @@ erDiagram
         string photo
         string status
     }
+    ANNONCES {
+        bigint id PK
+        bigint syndic_id FK
+        string title
+        text content
+        string image
+        timestamp published_at
+    }
 ```
 
 1. **`syndics`** : `id`, `name`, `email` *(unique)*, `password`, `phone`
@@ -97,6 +106,7 @@ erDiagram
 4. **`cotisations`** : `id`, `appartement_id`, `resident_id`, `month` *(YYYY-MM, unique avec `appartement_id`)*, `amount` *(MAD)*, `status` *(`pending` / `paid`)*, `paid_at`
 5. **`depenses`** : `id`, `syndic_id`, `title`, `category`, `amount` *(MAD)*, `date`, `receipt_image` *(nullable)*
 6. **`reclamations`** : `id`, `appartement_id` *(nullable)*, `resident_id`, `title`, `description`, `photo` *(nullable)*, `status` *(`open` / `in_progress` / `resolved`)*
+7. **`annonces`** : `id`, `syndic_id`, `title`, `content`, `image` *(nullable)*, `published_at`
 
 ---
 
