@@ -1,7 +1,7 @@
-# Syndic — Gestion de Syndic & Copropriété (Projet Fil Rouge)
+# Gestion Syndic — Gestion de Copropriété (Projet Fil Rouge)
 
 ## 1. Description du projet
-Application web responsive pour la **gestion d'un immeuble (Syndic)**. Elle permet au syndic de gérer les appartements, les paiements (cotisations), les factures (dépenses) avec justificatifs photo et le suivi des réclamations, tout en offrant aux résidents une transparence totale sur les dépenses et un espace dédié pour envoyer leurs réclamations.
+Application web responsive pour la **gestion d'un immeuble (Gestion Syndic)**. Cette première phase se concentre sur la gestion des **syndics**, des **résidents**, des **appartements** et du suivi des **cotisations mensuelles**.
 
 ---
 
@@ -14,7 +14,7 @@ Application web responsive pour la **gestion d'un immeuble (Syndic)**. Elle perm
 
 ## 3. Outils et architecture
 - **Backend** : PHP 8.5, Laravel 13 (architecture MVC + Contrôleurs & Services).
-- **Base de données** : MySQL 8.0 (`syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`).
+- **Base de données** : MySQL 8.0 (`syndics`, `residents`, `appartements`, `cotisations`).
 - **Frontend** : Blade, Tailwind CSS v4, Preline UI, Alpine.js.
 - **Sécurité & API** : Laravel Auth, Sanctum.
 - **Tests** : PHPUnit (`php artisan test`).

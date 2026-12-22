@@ -1,14 +1,14 @@
 # Sprint 0 — Cadrage et Maquette d'Accueil
 
-**Projet :** Syndic — Gestion de Syndic & Copropriété  
+**Projet :** Gestion Syndic — Gestion de Copropriété  
 **Sprint :** Sprint 0 — Préparation et conception  
 **Product Owner :** Groupe 1  
 **Durée prévue :** 10 jours ouvrés
 
 ## 1. Objectif du Sprint
-Préparer le socle documentaire, fonctionnel et technique du projet avant le développement des fonctionnalités métier :
+Préparer le socle documentaire, fonctionnel et technique du projet autour des **4 tables initiales** (`syndics`, `residents`, `appartements`, `cotisations`) avant le développement des fonctionnalités métier :
 - Initialiser le dépôt Git et structurer la documentation.
-- Analyser les besoins (Empathie, Personas) et concevoir la maquette d'accueil (dépenses, factures, réclamations).
+- Analyser les besoins (Empathie, Personas) et concevoir la maquette d'accueil (appartements et cotisations).
 - Installer Laravel 13, préparer la configuration MySQL (`.env` et `.env.testing`), créer `/hello` et valider avec PHPUnit.
 
 ## 2. Definition of Done (DoD)
