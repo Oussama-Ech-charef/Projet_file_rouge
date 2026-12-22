@@ -160,7 +160,7 @@ Dans un immeuble géré sur papier :
 Pour résoudre le problème, nous proposons ces idées simples :
 
 1. Une **page d'accueil (`/`)** publique avec des statistiques générales (sans données personnelles).
-2. Une **page `/login` unifiée** avec deux boutons : **Syndic** et **Résident**.
+2. Une **page `/login` unifiée** (email + mot de passe) avec redirection automatique selon `users.role` (**Syndic** ou **Résident**).
 3. Un **suivi mensuel (`YYYY-MM`)** des cotisations avec quittance imprimable.
 4. Des **dépenses avec photo de facture** (`receipt_image`) visibles par tous les résidents.
 5. Un **suivi des réclamations** par statut (`open`, `in_progress`, `resolved`) et des **annonces**.
@@ -214,10 +214,10 @@ flowchart TD
 
 ### Prototype (fonctionnalités, classes)
 
-En **Sprint 0**, nous avons préparé le socle du projet :
-- Installation de **Laravel 13** dans `src/`.
+En **Sprint 0**, nous avons préparé le socle documentaire et conceptuel du projet :
+- Dossier `src/` laissé vide (installation de **Laravel 13** prévue au **Sprint 1**).
 - Définition des **6 modèles** : `User`, `Appartement`, `Cotisation`, `Depense`, `Reclamation`, `Annonce`.
-- Validation de l'environnement avec la route `/hello` et `HelloWorldTest.php`.
+- Validation de la maquette d'accueil et du modèle de données avant le développement.
 
 ## Conception
 
@@ -307,9 +307,9 @@ Elle respecte l'**UI Kit** du projet :
 
 ## Réalisation
 
-En **Sprint 0**, la réalisation concerne la préparation du dépôt Git, la documentation complète, la maquette HTML et l'installation de **Laravel 13**.
+En **Sprint 0**, la réalisation concerne la préparation du dépôt Git, la documentation complète et la maquette HTML. Le dossier `src/` reste vide.
 
-Le développement des fonctionnalités métier des 6 tables commence en **Sprint 1**.
+Le développement de l'application **Laravel 13** et des fonctionnalités métier des 6 tables commence en **Sprint 1**.
 
 ### Interfaces
 

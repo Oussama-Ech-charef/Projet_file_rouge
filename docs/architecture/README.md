@@ -7,16 +7,22 @@ Ce document présente l'architecture logicielle du projet **Gestion Syndic** (ap
 ## 1. Architecture applicative (MVC + Services)
 
 ```mermaid
-flowchart TD
-    U[Utilisateur] --> H["/ (Home publique)"]
-    U --> L["/login (Email + Mot de passe)"]
-    L -->|role = syndic| GS["/syndic/*"]
-    L -->|role = resident| GR["/resident/*"]
-    GS --> C[Controllers & FormRequest]
-    GR --> C
-    C --> S[Services métier]
-    S --> M[Models Eloquent]
-    M --> DB[(MySQL 8.0 : 6 tables)]
+flowchart LR
+    U[Utilisateur] -->|Visite publique| H(Accueil /<br/>Stats agrégées)
+    U -->|Soumet email + password| L(Login /login)
+    L --> D{users.role ?}
+
+    D -->|syndic| S[Espace /syndic/*<br/>Middleware syndic]
+    D -->|resident| R[Espace /resident/*<br/>Middleware resident]
+
+    S --> CTRL(Controllers &<br/>FormRequest)
+    R --> CTRL
+
+    CTRL -->|Appelle| SRV[Services métier<br/>Cotisations, Upload, Totaux]
+    SRV -->|Utilise| MOD(Models Eloquent<br/>6 entités)
+    MOD --> DB[(MySQL 8.0<br/>users · appartements · cotisations<br/>depenses · reclamations · annonces)]
+
+    M[Client Mobile Kotlin] -.->|API REST + Sanctum| CTRL
 ```
 
 - **Routes (`routes/web.php`) :**
