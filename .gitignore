@@ -25,5 +25,5 @@ src/.phpunit.result.cache
 Thumbs.db
 *.log
 
-/Rapport
+
 /Présentation
