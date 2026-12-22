@@ -24,3 +24,4 @@ src/.phpunit.result.cache
 .DS_Store
 Thumbs.db
 *.log
+/docs/diagrams

@@ -1,65 +1,92 @@
-Voici les **6 tables** et leurs relations :
+Voici les **6 modèles** et leurs relations :
 
 ```mermaid
-erDiagram
-    USERS |o--o{ APPARTEMENTS : "occupe (1..n / 0..1)"
-    USERS ||--o{ COTISATIONS : "paie (0..n)"
-    APPARTEMENTS ||--o{ COTISATIONS : "génère (0..n)"
-    USERS ||--o{ DEPENSES : "enregistre (0..n)"
-    USERS ||--o{ ANNONCES : "publie (0..n)"
-    APPARTEMENTS |o--o{ RECLAMATIONS : "concerne (0..1 / 0..n)"
-    USERS ||--o{ RECLAMATIONS : "soumet (0..n)"
+---
+title: Diagramme de classes — Gestion Syndic (6 modèles)
+---
+classDiagram
+    note "Architecture Laravel 13 (Eloquent ORM) — 6 entités cœur"
 
-    USERS {
-        bigint id PK
-        string name
-        string email
-        string password
-        string phone
-        string role
+    class User {
+        +bigint id
+        +string name
+        +string email
+        +string password
+        +string phone
+        +string role
+        +appartements()
+        +cotisations()
+        +depenses()
+        +reclamations()
+        +annonces()
     }
-    APPARTEMENTS {
-        bigint id PK
-        string number
-        int floor
-        decimal monthly_fee
-        bigint user_id FK
+    note for User "role: syndic ou resident"
+
+    class Appartement {
+        +bigint id
+        +string number
+        +int floor
+        +decimal monthly_fee
+        +bigint user_id
+        +user()
+        +cotisations()
+        +reclamations()
     }
-    COTISATIONS {
-        bigint id PK
-        bigint appartement_id FK
-        bigint user_id FK
-        string month
-        decimal amount
-        string status
-        timestamp paid_at
+
+    class Cotisation {
+        +bigint id
+        +bigint appartement_id
+        +bigint user_id
+        +string month
+        +decimal amount
+        +string status
+        +timestamp paid_at
+        +appartement()
+        +user()
     }
-    DEPENSES {
-        bigint id PK
-        bigint user_id FK
-        string title
-        string category
-        decimal amount
-        date date
-        string receipt_image
+    note for Cotisation "month: YYYY-MM (unique avec appartement_id)<br>status: pending | paid"
+
+    class Depense {
+        +bigint id
+        +bigint user_id
+        +string title
+        +string category
+        +decimal amount
+        +date date
+        +string receipt_image
+        +user()
     }
-    RECLAMATIONS {
-        bigint id PK
-        bigint appartement_id FK
-        bigint user_id FK
-        string title
-        text description
-        string photo
-        string status
+
+    class Reclamation {
+        +bigint id
+        +bigint appartement_id
+        +bigint user_id
+        +string title
+        +text description
+        +string photo
+        +string status
+        +appartement()
+        +user()
     }
-    ANNONCES {
-        bigint id PK
-        bigint user_id FK
-        string title
-        text content
-        string image
-        timestamp published_at
+    note for Reclamation "status: open | in_progress | resolved"
+
+    class Annonce {
+        +bigint id
+        +bigint user_id
+        +string title
+        +text content
+        +string image
+        +timestamp published_at
+        +user()
     }
+
+    User "0..1" o-- "0..*" Appartement : occupe
+    User "1" --> "0..*" Cotisation : paie
+    Appartement "1" --> "0..*" Cotisation : génère
+    User "1" --> "0..*" Depense : enregistre
+    User "1" --> "0..*" Reclamation : soumet
+    Appartement "0..1" o-- "0..*" Reclamation : concerne
+    User "1" --> "0..*" Annonce : publie
 ```
 
 1. **`users`** : `id`, `name`, `email` *(unique)*, `password`, `phone`, `role` *(`syndic`/`resident`)*
