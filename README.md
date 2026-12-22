@@ -1,7 +1,7 @@
 # Gestion Syndic — Gestion de Copropriété (Projet Fil Rouge)
 
 ## 1. Description du projet
-Application web responsive pour la **gestion d'un immeuble (Gestion Syndic)**. Elle permet au syndic de gérer les **appartements**, les **résidents**, les **cotisations mensuelles**, les **dépenses** avec justificatifs photo et les **réclamations**, tout en offrant aux résidents une transparence totale sur les comptes de l'immeuble.
+**Gestion Syndic** est une application web simple pour gérer un immeuble. Le syndic gère les **appartements**, les **résidents**, les **cotisations**, les **dépenses** (avec photo de facture), les **réclamations** et les **annonces**. Les résidents voient leurs comptes en ligne.
 
 ---
 
