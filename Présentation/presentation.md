@@ -1,0 +1,238 @@
+---
+marp: true
+theme: default
+size: 16:9
+paginate: true
+style: |
+  section {
+    font-family: "Aptos", "Segoe UI", sans-serif;
+    background: #f8fafc;
+    color: #172033;
+    padding: 48px 64px;
+  }
+  h1, h2 {
+    color: #243b6b;
+  }
+  h1 {
+    font-size: 2.4em;
+  }
+  h2 {
+    font-size: 1.8em;
+    margin-bottom: 0.7em;
+  }
+  ul {
+    font-size: 1.25em;
+    line-height: 1.65;
+  }
+  section.title-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 32px 48px 40px;
+  }
+  section.title-slide .brand-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    margin: 8px 0 18px;
+  }
+  section.title-slide .brand-row img {
+    max-height: 88px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 8px rgba(36, 59, 107, 0.12));
+  }
+  section.image-only {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+  }
+  section.image-only img {
+    max-width: 96%;
+    max-height: 78%;
+    object-fit: contain;
+  }
+  section.diagram-slide img {
+    display: block;
+    max-width: 90%;
+    max-height: 440px;
+    width: auto;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+---
+
+<!-- _class: title-slide -->
+
+# Gestion Syndic — Projet Fil Rouge
+
+<div class="brand-row">
+  <img src="ofppt.png" alt="Logo OFPPT" />
+  <img src="solicode.png" alt="Logo SOLICODE" />
+</div>
+
+Oussama Ech-charef  
+Encadrant : ES-Sarraj Fouad
+
+---
+
+## Remerciements
+
+- **ES-SARRAJ Fouad** : notre formateur pour son aide et ses conseils.
+- **Solicode Tanger** : toute l'équipe pédagogique pour cette formation.
+- **Groupe 1** : mes collègues pour le travail en équipe.
+
+---
+
+## Introduction
+
+- Beaucoup d'immeubles utilisent encore un cahier papier pour les comptes.
+- Cela cause des oublis de paiement et un manque de transparence.
+- **Gestion Syndic** est une application web (**Laravel 13**) pour gérer un immeuble.
+- Plus tard, elle sera liée à une application mobile (**Kotlin**).
+
+---
+
+## Contexte du projet
+
+- **Établissement :** Solicode Tanger — Promotion 2026/2027.
+- **Objectif :** remplacer le papier par une plateforme claire et accessible.
+- **Deux rôles :** **Syndic** (gestion) et **Résident** (consultation).
+- **Périmètre :** gestion d'un seul immeuble avec **6 tables**.
+
+---
+
+## Méthode de travail
+
+- **Scrum :** travail organisé en Sprints courts et réguliers.
+- **Processus 2TUP :** séparation entre branche fonctionnelle et branche technique.
+- **Design Thinking :** comprendre les besoins avant de coder.
+
+---
+
+<!-- _class: image-only -->
+
+## Scrum
+
+![Méthode Scrum](../Rapport/Méthodologie%20Scrum/scrum.png)
+
+---
+
+<!-- _class: image-only -->
+
+## Processus 2TUP
+
+![Processus 2TUP](../Rapport/Processus%202TUP/images.jpg)
+
+---
+
+<!-- _class: image-only -->
+
+## Design Thinking
+
+![Design Thinking](../Rapport/Design%20Thinking/design_thinking.jpg)
+
+---
+
+## Planification
+
+- **Sprint 0 (Terminé) :** cadrage, analyse, maquette, architecture et rapport.
+- **Sprint 1 (À venir) :** migrations des 6 tables, `/login` unifié, espaces `/syndic` et `/resident`.
+- **Sprints suivants :** dépenses, réclamations, annonces et API **Sanctum** pour **Kotlin**.
+
+---
+
+## Branche fonctionnelle
+
+- **Syndic (`/syndic`) :** gérer résidents, appartements, cotisations, dépenses, réclamations et annonces.
+- **Résident (`/resident`) :** voir ses cotisations, les factures, les annonces et envoyer une réclamation.
+- **Accueil (`/`) :** statistiques publiques générales sans données personnelles.
+
+---
+
+## Carte d'empathie
+
+- **Karim (Syndic) :** veut suivre les paiements et justifier chaque dépense sans cahier papier.
+- **Salma (Résidente) :** veut voir ses cotisations, les factures et signaler un problème avec photo.
+
+---
+
+## Définition du problème
+
+- Les cotisations mensuelles sur papier sont parfois oubliées.
+- Les résidents ne voient pas les factures des dépenses communes.
+- Les réclamations par téléphone ou WhatsApp ne sont pas suivies.
+
+---
+
+## Idéation
+
+- Page d'accueil (`/`) publique sans données personnelles.
+- Page `/login` unique avec redirection automatique selon `users.role`.
+- Cotisations par mois (`YYYY-MM`) avec quittance imprimable.
+- Dépenses avec photo de facture (`receipt_image`) et suivi des réclamations.
+
+---
+
+## Cas d'utilisation
+
+- **Syndic :** créer comptes résidents, gérer appartements, générer cotisations, publier dépenses et annonces, traiter réclamations.
+- **Résident :** consulter ses cotisations, voir dépenses et annonces, envoyer une réclamation.
+
+---
+
+## Stack technologique
+
+- **Backend :** PHP 8.5 · Laravel 13 (`MVC + Services`)
+- **Base de données :** MySQL 8.0 (`6 tables`)
+- **Frontend :** Blade · Tailwind CSS v4 · Alpine.js · Preline UI · Vite
+- **Sécurité & API :** Laravel Auth (`users.role`) · Sanctum (futur client **Kotlin**)
+- **Tests :** PHPUnit (`php artisan test`)
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Architecture
+
+![diagram architecture](image.png)
+
+---
+
+## Maquettes
+
+- Maquette réalisée dans `docs/conception/maquettes/index.html` (**Tailwind CSS + Alpine.js**).
+- Page d'accueil publique avec synthèse mensuelle de l'immeuble.
+- Modale `/login` unifiée avec redirection automatique selon le rôle.
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Diagramme de classes (6 tables)
+
+![Diagramme de classes](diagramme-classes.png)
+
+---
+
+## Réalisation (Sprint 0)
+
+- Dépôt Git structuré (`docs/`, `scrum/`, `sprints/`, `Rapport/`, `Présentation/`).
+- Environnement **Laravel 13** installé dans `src/`.
+- Base documentaire et maquette validées pour démarrer le **Sprint 1**.
+
+---
+
+## Conclusion
+
+- Le **Sprint 0** de **Gestion Syndic** est terminé et validé.
+- L'architecture à **6 tables** (`users`, `appartements`, `cotisations`, `depenses`, `reclamations`, `annonces`) est prête.
+- Prochaine étape : développement du **Sprint 1** avec **Laravel 13** et **PHPUnit**.
