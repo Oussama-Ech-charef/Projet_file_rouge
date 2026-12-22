@@ -8,7 +8,7 @@
 ## 2. Bilan
 
 ### Ce qui a bien marché
-- Le cadrage (Note de cadrage, Vision, Backlog) a recentré le MVP sur les 4 tables essentielles (`syndics`, `residents`, `appartements`, `cotisations`).
+- Le cadrage (Note de cadrage, Vision, Backlog) a clarifié le périmètre autour des 6 tables (`syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`).
 - La maquette interactive (Tailwind CSS + Alpine.js) a permis de valider le suivi des cotisations par appartement et la lecture des quittances sur mobile et desktop.
 - Le socle Laravel 13 et le premier test `HelloWorldTest.php` ont été mis en place.
 

@@ -13,7 +13,7 @@ La maquette d'accueil est disponible dans [docs/conception/maquettes/index.html]
 - Filtrage des cotisations par statut (`Payée` / `En attente`) et recherche par appartement ou résident avec état vide et réinitialisation.
 - Modale de quittance de paiement avec détails du résident, étage, date de paiement et montant mensuel.
 
-**Remarque pour le Sprint 1 :** séparer les espaces authentifiés (`/syndic` et `/resident`) via `/login` unifié avec choix du rôle, et créer les 4 migrations initiales (`syndics`, `residents`, `appartements`, `cotisations` incluant `resident_id`).
+**Remarque pour le Sprint 1 :** séparer les espaces authentifiés (`/syndic` et `/resident`) via `/login` unifié avec choix du rôle, et créer les 6 migrations (`syndics`, `residents`, `appartements`, `cotisations` incluant `resident_id`, `depenses`, `reclamations`).
 
 ## 3. Livrables présentés
 - **Cadrage & Produit :** [note-cadrage.md](../docs/cadrage/note-cadrage.md), [stack-technique.md](../docs/cadrage/stack-technique.md), [vision-produit.md](../docs/produit/vision-produit.md) — acceptés.

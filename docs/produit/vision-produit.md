@@ -9,20 +9,20 @@
 
 | Profil | Besoin | Problème à résoudre |
 |---|---|---|
-| **Syndic** | Gérer les appartements, associer les résidents et suivre les cotisations mensuelles. | Le suivi sur cahier ou tableur génère des oublis, des doublons et des retards de paiement. |
-| **Résidents** | Connaître clairement le statut de leurs cotisations et leur historique de paiement. | Le manque de suivi structuré crée des malentendus sur les mois payés ou en attente. |
+| **Syndic** | Suivre les cotisations, publier les dépenses avec justificatifs et traiter les réclamations. | La gestion sur papier ou tableur génère des erreurs, des retards et des tensions. |
+| **Résidents** | Vérifier leurs paiements, voir les factures de l'immeuble et signaler un problème. | Le manque de transparence sur les charges crée de la méfiance et des relances répétées. |
 
 ## 2. Vision Produit (Product Goal)
-Pour les syndics qui souhaitent structurer la gestion de leur immeuble et les résidents qui veulent suivre leurs paiements en toute clarté, **Gestion Syndic** est une plateforme web responsive (Laravel) appelée à s'étendre vers une application mobile (Kotlin), démarrant par le pilotage des appartements, des résidents et des cotisations mensuelles (`MVP 1`) avant d'intégrer dépenses, réclamations et annonces (`MVP 2`).
+Pour les syndics qui souhaitent structurer la gestion de leur immeuble et les résidents qui exigent de la transparence sur les charges communes, **Gestion Syndic** est une plateforme web responsive (Laravel) appelée à s'étendre vers une application mobile (Kotlin), permettant de gérer les appartements, les cotisations mensuelles, les dépenses avec photos de factures et les réclamations.
 
-## 3. Piliers du projet (Phase 1)
+## 3. Piliers du projet
 - **Référentiel immeuble clair :** fiche complète par appartement (`number`, `floor`, `monthly_fee`) liée à son résident.
-- **Suivi mensuel des cotisations :** état par mois et par appartement (`Payée` / `En attente`) avec date de paiement (`paid_at`).
-- **Transparence pour les résidents :** accès direct à l'historique personnel des cotisations et aux justificatifs de paiement.
-- **Sécurité et séparation des espaces :** accès dédié pour le syndic (gestion) et pour chaque résident (consultation).
+- **Suivi mensuel des cotisations :** état par mois (`YYYY-MM`) et par appartement (`Payée` / `En attente`) avec historique conservé par résident.
+- **Transparence financière :** chaque dépense publiée est accompagnée de sa catégorie, son montant, sa date et la photo du reçu (`receipt_image`).
+- **Réactivité sur les incidents :** déclaration de réclamation avec photo et suivi du statut (`Ouverte → En cours → Résolue`).
 
 ## 4. Objectifs chiffrés (cible MVP)
-- Enregistrer le paiement d'une cotisation en **moins de 30 secondes**.
-- Couvrir les **4 entités initiales** (`syndics`, `residents`, `appartements`, `cotisations`).
+- Enregistrer une cotisation, une dépense ou une réclamation en **moins de 1 minute**.
+- Couvrir les **6 entités cœur** (`syndics`, `residents`, `appartements`, `cotisations`, `depenses`, `reclamations`).
 - Charger les tableaux de suivi en **moins de 3 secondes**.
 - Couvrir les parcours critiques par des **tests PHPUnit** automatisés.
