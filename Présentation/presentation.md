@@ -40,40 +40,50 @@ style: |
     font-size: 0.9em;
   }
   section.title-slide {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
     gap: 12px;
-    padding: 32px 48px 40px;
+    padding: 120px 64px 40px;
   }
   section.title-slide .brand-row {
+    position: absolute;
+    top: 32px;
+    left: 48px;
+    right: 48px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    gap: 28px;
-    width: 100%;
-    margin: 8px 0 18px;
   }
   section.title-slide .brand-row img {
-    max-height: 88px;
+    max-height: 76px;
     width: auto;
     object-fit: contain;
-    filter: drop-shadow(0 3px 8px rgba(36, 59, 107, 0.12));
   }
   section.image-only {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    padding: 24px;
+    gap: 8px;
+    padding: 24px 36px;
+  }
+  section.image-only h2 {
+    margin-bottom: 12px;
+    width: 100%;
+    text-align: left;
   }
   section.image-only img {
+    display: block;
     max-width: 96%;
-    max-height: 78%;
+    max-height: 520px;
+    width: auto;
+    height: auto;
     object-fit: contain;
+    margin: 0 auto;
   }
   section.diagram-slide img {
     display: block;
@@ -87,15 +97,29 @@ style: |
 
 <!-- _class: title-slide -->
 
-# Gestion Syndic — Projet Fil Rouge
-
 <div class="brand-row">
   <img src="images/ofppt.png" alt="Logo OFPPT" />
   <img src="images/solicode.png" alt="Logo SOLICODE" />
 </div>
 
+# Gestion Syndic — Projet Fil Rouge
+
 Oussama Ech-charef  
-Encadrant : ES-Sarraj Fouad
+Encadrant : ES-Sarraj Fouad  
+Solicode Tanger · Promotion 2026/2027
+
+---
+
+## Table des matières
+
+1. **Remerciements & Introduction**
+2. **Contexte du projet**
+3. **Méthode de travail** (Scrum, 2TUP, Design Thinking)
+4. **Planification & Branche fonctionnelle**
+5. **Carte d'empathie, Problème & Idéation**
+6. **Cas d'utilisation & Stack technologique**
+7. **Architecture, Maquettes & Diagramme de classes**
+8. **Réalisation (Sprint 0) & Conclusion**
 
 ---
 

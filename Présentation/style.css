@@ -55,29 +55,30 @@ code {
 }
 
 section.title-slide {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   gap: 12px;
-  padding: 32px 48px 40px;
+  padding: 120px 64px 40px;
 }
 
 section.title-slide .brand-row {
+  position: absolute;
+  top: 32px;
+  left: 48px;
+  right: 48px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 28px;
-  width: 100%;
-  margin: 8px 0 18px;
 }
 
 section.title-slide .brand-row img {
-  max-height: 88px;
+  max-height: 76px;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 3px 8px rgba(31, 27, 22, 0.12));
 }
 
 section.image-only {
@@ -85,14 +86,24 @@ section.image-only {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 24px;
+  gap: 8px;
+  padding: 24px 36px;
+}
+
+section.image-only h2 {
+  margin-bottom: 12px;
+  width: 100%;
+  text-align: left;
 }
 
 section.image-only img {
+  display: block;
   max-width: 96%;
-  max-height: 78%;
+  max-height: 520px;
+  width: auto;
+  height: auto;
   object-fit: contain;
+  margin: 0 auto;
 }
 
 section.diagram-slide img {
