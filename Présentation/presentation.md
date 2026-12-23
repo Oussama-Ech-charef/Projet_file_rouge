@@ -3,96 +3,6 @@ marp: true
 theme: default
 size: 16:9
 paginate: true
-style: |
-  section {
-    font-family: "Instrument Sans", "Aptos", "Segoe UI", sans-serif;
-    background: #f7f4ee;
-    color: #1f1b16;
-    padding: 48px 64px;
-  }
-  h1, h2 {
-    color: #1f1b16;
-  }
-  h1 {
-    font-size: 2.4em;
-    color: #9a3412;
-  }
-  h2 {
-    font-size: 1.8em;
-    margin-bottom: 0.7em;
-    border-bottom: 1px solid rgba(31, 27, 22, 0.09);
-    padding-bottom: 0.25em;
-  }
-  ul {
-    font-size: 1.2em;
-    line-height: 1.65;
-    color: #5e554a;
-  }
-  strong {
-    color: #1f1b16;
-  }
-  code {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    background: #efe9df;
-    color: #9a3412;
-    padding: 2px 6px;
-    border-radius: 6px;
-    font-size: 0.9em;
-  }
-  section.title-slide {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    gap: 12px;
-    padding: 120px 64px 40px;
-  }
-  section.title-slide .brand-row {
-    position: absolute;
-    top: 32px;
-    left: 48px;
-    right: 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  section.title-slide .brand-row img {
-    max-height: 76px;
-    width: auto;
-    object-fit: contain;
-  }
-  section.image-only {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 24px 36px;
-  }
-  section.image-only h2 {
-    margin-bottom: 12px;
-    width: 100%;
-    text-align: left;
-  }
-  section.image-only img {
-    display: block;
-    max-width: 96%;
-    max-height: 520px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    margin: 0 auto;
-  }
-  section.diagram-slide img {
-    display: block;
-    max-width: 90%;
-    max-height: 440px;
-    width: auto;
-    margin: 0 auto;
-    object-fit: contain;
-  }
 ---
 
 <!-- _class: title-slide -->
@@ -108,6 +18,12 @@ Oussama Ech-charef
 Encadrant : ES-Sarraj Fouad  
 Solicode Tanger · Promotion 2026/2027
 
+<!--
+Bonjour à tous.
+Je présente mon projet Gestion Syndic.
+C'est une application web pour gérer un immeuble.
+-->
+
 ---
 
 ## Table des matières
@@ -121,6 +37,12 @@ Solicode Tanger · Promotion 2026/2027
 7. **Architecture, Maquettes & Diagramme de classes**
 8. **Réalisation (Sprint 0) & Conclusion**
 
+<!--
+Voici le plan de ma présentation.
+Je parle d'abord du besoin et de la méthode.
+Puis je montre l'architecture, la maquette et le résultat du Sprint 0.
+-->
+
 ---
 
 ## Remerciements
@@ -128,6 +50,12 @@ Solicode Tanger · Promotion 2026/2027
 - **ES-SARRAJ Fouad** : notre formateur pour son aide et ses conseils.
 - **Solicode Tanger** : toute l'équipe pédagogique pour cette formation.
 - **Groupe 1** : mes collègues pour le travail en équipe.
+
+<!--
+Je remercie mon formateur ES-SARRAJ Fouad pour son aide.
+Je remercie aussi l'équipe de Solicode Tanger.
+Enfin, je remercie mes collègues du Groupe 1.
+-->
 
 ---
 
@@ -138,6 +66,12 @@ Solicode Tanger · Promotion 2026/2027
 - **Gestion Syndic** est une application web (**Laravel 13**) pour gérer un immeuble.
 - Plus tard, elle sera liée à une application mobile (**Kotlin**).
 
+<!--
+Beaucoup d'immeubles utilisent un cahier papier.
+Cela crée des oublis et des problèmes entre voisins.
+Gestion Syndic est une application web faite avec Laravel 13.
+-->
+
 ---
 
 ## Contexte du projet
@@ -147,6 +81,12 @@ Solicode Tanger · Promotion 2026/2027
 - **Deux rôles :** **Syndic** (gestion) et **Résident** (consultation).
 - **Périmètre :** gestion d'un seul immeuble avec **6 tables**.
 
+<!--
+Nous faisons ce projet à Solicode Tanger.
+Il y a deux rôles : le syndic et le résident.
+L'application gère un seul immeuble avec 6 tables.
+-->
+
 ---
 
 ## Méthode de travail
@@ -154,6 +94,12 @@ Solicode Tanger · Promotion 2026/2027
 - **Scrum :** travail organisé en Sprints courts et réguliers.
 - **Processus 2TUP :** séparation entre branche fonctionnelle et branche technique.
 - **Design Thinking :** comprendre les besoins avant de coder.
+
+<!--
+Nous utilisons trois méthodes pour travailler.
+Scrum aide à avancer en Sprints courts.
+2TUP et Design Thinking aident à bien préparer le projet.
+-->
 
 ---
 
@@ -163,6 +109,12 @@ Solicode Tanger · Promotion 2026/2027
 
 ![Méthode Scrum](images/scrum.jpeg)
 
+<!--
+Voici le schéma de la méthode Scrum.
+Le travail est divisé en étapes appelées Sprints.
+À la fin de chaque Sprint, nous faisons un contrôle.
+-->
+
 ---
 
 <!-- _class: image-only -->
@@ -170,6 +122,12 @@ Solicode Tanger · Promotion 2026/2027
 ## Processus 2TUP
 
 ![Processus 2TUP](images/Cycle_en_Y.jpeg)
+
+<!--
+Voici le processus 2TUP en forme de Y.
+À gauche, nous avons la branche fonctionnelle.
+À droite, nous avons la branche technique.
+-->
 
 ---
 
@@ -179,6 +137,12 @@ Solicode Tanger · Promotion 2026/2027
 
 ![Design Thinking](images/design_thinking.jpeg)
 
+<!--
+Le Design Thinking a cinq étapes simples.
+Nous commençons par comprendre les utilisateurs.
+Ensuite, nous faisons une maquette et un test.
+-->
+
 ---
 
 ## Planification
@@ -186,6 +150,12 @@ Solicode Tanger · Promotion 2026/2027
 - **Sprint 0 (Terminé) :** cadrage, analyse, maquette, architecture et rapport.
 - **Sprint 1 (À venir) :** migrations des 6 tables, `/login` unifié, espaces `/syndic` et `/resident`.
 - **Sprints suivants :** dépenses, réclamations, annonces et API **Sanctum** pour **Kotlin**.
+
+<!--
+Le Sprint 0 est terminé maintenant.
+Dans le Sprint 1, nous allons créer la base de données et le login.
+Plus tard, nous ajouterons l'API Sanctum pour Kotlin.
+-->
 
 ---
 
@@ -195,12 +165,24 @@ Solicode Tanger · Promotion 2026/2027
 - **Résident (`/resident`) :** voir ses cotisations, les factures, les annonces et envoyer une réclamation.
 - **Accueil (`/`) :** statistiques publiques générales sans données personnelles.
 
+<!--
+Le syndic gère tout l'immeuble dans son espace.
+Le résident voit ses paiements, les factures et les annonces.
+La page d'accueil est publique sans données privées.
+-->
+
 ---
 
 ## Carte d'empathie
 
 - **Karim (Syndic) :** veut suivre les paiements et justifier chaque dépense sans cahier papier.
 - **Salma (Résidente) :** veut voir ses cotisations, les factures et signaler un problème avec photo.
+
+<!--
+Nous avons étudié deux personnes : Karim et Salma.
+Karim est le syndic et il veut gagner du temps.
+Salma est résidente et elle veut voir les comptes clairs.
+-->
 
 ---
 
@@ -209,6 +191,12 @@ Solicode Tanger · Promotion 2026/2027
 - Les cotisations mensuelles sur papier sont parfois oubliées.
 - Les résidents ne voient pas les factures des dépenses communes.
 - Les réclamations par téléphone ou WhatsApp ne sont pas suivies.
+
+<!--
+Avec le papier, le syndic oublie parfois des paiements.
+Les résidents ne voient pas les factures des dépenses.
+Les réclamations sur WhatsApp sont souvent perdues.
+-->
 
 ---
 
@@ -219,12 +207,24 @@ Solicode Tanger · Promotion 2026/2027
 - Cotisations par mois (`YYYY-MM`) avec quittance imprimable.
 - Dépenses avec photo de facture (`receipt_image`) et suivi des réclamations.
 
+<!--
+Nous proposons une page /login simple et unique.
+Le rôle redirige automatiquement l'utilisateur vers son espace.
+Chaque dépense a une photo de facture pour la transparence.
+-->
+
 ---
 
 ## Cas d'utilisation
 
 - **Syndic :** créer comptes résidents, gérer appartements, générer cotisations, publier dépenses et annonces, traiter réclamations.
 - **Résident :** consulter ses cotisations, voir dépenses et annonces, envoyer une réclamation.
+
+<!--
+Le syndic peut ajouter, modifier et gérer toutes les données.
+Il valide aussi les paiements et traite les réclamations.
+Le résident peut consulter ses informations et envoyer un problème.
+-->
 
 ---
 
@@ -236,6 +236,12 @@ Solicode Tanger · Promotion 2026/2027
 - **Sécurité & API :** Laravel Auth (`users.role`) · Sanctum (futur client **Kotlin**)
 - **Tests :** PHPUnit (`php artisan test`)
 
+<!--
+Le backend utilise PHP 8.5 et Laravel 13.
+Les données sont dans MySQL 8.0.
+Le design utilise Blade, Tailwind CSS et Alpine.js.
+-->
+
 ---
 
 <!-- _class: diagram-slide -->
@@ -243,6 +249,12 @@ Solicode Tanger · Promotion 2026/2027
 ## Architecture
 
 ![diagram architecture](images/architecture.jpeg)
+
+<!--
+Voici l'architecture de notre application.
+L'utilisateur passe par l'accueil ou par /login.
+Ensuite Laravel utilise les Controllers, les Services et MySQL.
+-->
 
 ---
 
@@ -252,6 +264,12 @@ Solicode Tanger · Promotion 2026/2027
 - Page d'accueil publique avec synthèse mensuelle de l'immeuble.
 - Modale `/login` unifiée avec redirection automatique selon le rôle.
 
+<!--
+La maquette est faite avec Tailwind CSS et Alpine.js.
+Elle montre la page d'accueil avec des chiffres publics.
+Il y a aussi une modale /login simple.
+-->
+
 ---
 
 <!-- _class: diagram-slide -->
@@ -259,6 +277,12 @@ Solicode Tanger · Promotion 2026/2027
 ## Diagramme de classes (6 tables)
 
 ![Diagramme de classes](images/diagramme-classes.jpeg)
+
+<!--
+Voici le diagramme de classes avec 6 tables.
+User est lié aux appartements, cotisations, dépenses et annonces.
+Appartement est lié aux cotisations et aux réclamations.
+-->
 
 ---
 
@@ -268,6 +292,12 @@ Solicode Tanger · Promotion 2026/2027
 - Dossier `src/` vide en Sprint 0 (le développement **Laravel 13** débute en **Sprint 1**).
 - Base documentaire et maquette validées pour démarrer le **Sprint 1**.
 
+<!--
+En Sprint 0, nous avons organisé tout le projet.
+Le dossier src est encore vide comme prévu.
+La documentation et la maquette sont prêtes pour le Sprint 1.
+-->
+
 ---
 
 ## Conclusion
@@ -275,3 +305,9 @@ Solicode Tanger · Promotion 2026/2027
 - Le **Sprint 0** de **Gestion Syndic** est terminé et validé.
 - L'architecture à **6 tables** (`users`, `appartements`, `cotisations`, `depenses`, `reclamations`, `annonces`) est prête.
 - Prochaine étape : développement du **Sprint 1** avec **Laravel 13** et **PHPUnit**.
+
+<!--
+Le Sprint 0 est fini et validé.
+Notre architecture et notre maquette sont claires.
+Merci pour votre attention, avez-vous des questions ?
+-->
